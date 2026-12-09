@@ -1,0 +1,78 @@
+{
+ "ranAt": "2026-12-08T02:38:34.885Z",
+ "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+ "total": 14,
+ "failed": 0,
+ "results": [
+  {
+   "name": "1a 登录：普通用户 → /dashboard/overview",
+   "ok": true,
+   "detail": "→ /dashboard/overview"
+  },
+  {
+   "name": "1b 登录：未勾选协议时阻止提交",
+   "ok": true,
+   "detail": "显示协议提示且停留在 /sign-in"
+  },
+  {
+   "name": "1c 登录：root → /otp 两步验证 → 成功 → 退出登录",
+   "ok": true,
+   "detail": "错误码被拒；000000 通过；退出后回到 /sign-in，受保护页重定向登录"
+  },
+  {
+   "name": "2 主题切换到深色并在刷新后保持；不再显示模式标签",
+   "ok": true,
+   "detail": "light → dark，刷新保持；页面无模式标签"
+  },
+  {
+   "name": "3a 手机 390：控制台抽屉导航打开 / Esc 关闭 / 焦点还原",
+   "ok": true,
+   "detail": "打开→焦点入抽屉→Esc 关闭→焦点回到「打开导航」"
+  },
+  {
+   "name": "3b 手机 390：系统设置 mobilebar 打开设置菜单抽屉",
+   "ok": true,
+   "detail": "打开后导航进入视口，Esc 关闭"
+  },
+  {
+   "name": "4 /keys：新建令牌 → 列表出现；删除取消仍在，确认后消失",
+   "ok": true,
+   "detail": "创建「QA令牌98287」→ 出现；取消 → 仍在；确认 → 消失"
+  },
+  {
+   "name": "5 Drawer 内子 Dialog：Esc 只关闭子 Dialog",
+   "ok": true,
+   "detail": "用户编辑 Drawer 内弹出「安全验证」：第一次 Esc 只关闭它，Drawer 保留；第二次 Esc 关闭 Drawer"
+  },
+  {
+   "name": "6 系统设置·站点信息：未保存状态 → 保存（演示提示）→ 离开确认",
+   "ok": true,
+   "detail": "未保存→保存提示「演示模式：已在本地保存」；再改后点「公告通知」弹出「有未保存的修改」，取消后草稿保留"
+  },
+  {
+   "name": "7 /users（admin）：封禁 → 安全验证 → 状态变为已封禁",
+   "ok": true,
+   "detail": "确认 → 演示安全验证（任意密码）→ 状态「已封禁」"
+  },
+  {
+   "name": "8 /wallet：充值显示「演示模式不发起支付」，无「支付成功」",
+   "ok": true,
+   "detail": "对话框显示「演示模式不发起支付…」，页面无「支付成功」"
+  },
+  {
+   "name": "9 /playground：发送消息 → 演示回复已标注",
+   "ok": true,
+   "detail": "用户消息出现；助手回复带「演示回复，未调用模型」标注"
+  },
+  {
+   "name": "10 /sign-up：空提交出现错误且 aria-invalid=true",
+   "ok": true,
+   "detail": "5 个错误提示（role=alert），用户名/密码 aria-invalid=true"
+  },
+  {
+   "name": "11 首页 Tab：可见焦点（outline / box-shadow）",
+   "ok": true,
+   "detail": "a「跳到正文」 → a「空悲切」 → a「模型广场」 → a「模型监控」"
+  }
+ ]
+}

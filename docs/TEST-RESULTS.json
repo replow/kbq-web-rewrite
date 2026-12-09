@@ -1,0 +1,1058 @@
+{
+ "ranAt": "2026-12-08T02:38:04.007Z",
+ "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+ "total": 210,
+ "failed": 0,
+ "results": [
+  {
+   "name": "/ [anon @390]",
+   "ok": true,
+   "detail": "一个密钥，接入主流大模型"
+  },
+  {
+   "name": "/ [anon @320]",
+   "ok": true,
+   "detail": "一个密钥，接入主流大模型"
+  },
+  {
+   "name": "/about [anon @390]",
+   "ok": true,
+   "detail": "关于"
+  },
+  {
+   "name": "/about [anon @320]",
+   "ok": true,
+   "detail": "关于"
+  },
+  {
+   "name": "/pricing [anon @390]",
+   "ok": true,
+   "detail": "模型与价格"
+  },
+  {
+   "name": "/pricing [anon @320]",
+   "ok": true,
+   "detail": "模型与价格"
+  },
+  {
+   "name": "/pricing/gpt-4o [anon @390]",
+   "ok": true,
+   "detail": "gpt-4o"
+  },
+  {
+   "name": "/pricing/gpt-4o [anon @320]",
+   "ok": true,
+   "detail": "gpt-4o"
+  },
+  {
+   "name": "/rankings [anon @390]",
+   "ok": true,
+   "detail": "模型排行"
+  },
+  {
+   "name": "/rankings [anon @320]",
+   "ok": true,
+   "detail": "模型排行"
+  },
+  {
+   "name": "/setup [anon @390]",
+   "ok": true,
+   "detail": "初始化系统"
+  },
+  {
+   "name": "/setup [anon @320]",
+   "ok": true,
+   "detail": "初始化系统"
+  },
+  {
+   "name": "/privacy-policy [anon @390]",
+   "ok": true,
+   "detail": "隐私政策"
+  },
+  {
+   "name": "/privacy-policy [anon @320]",
+   "ok": true,
+   "detail": "隐私政策"
+  },
+  {
+   "name": "/user-agreement [anon @390]",
+   "ok": true,
+   "detail": "用户协议"
+  },
+  {
+   "name": "/user-agreement [anon @320]",
+   "ok": true,
+   "detail": "用户协议"
+  },
+  {
+   "name": "/oauth/github [anon @390]",
+   "ok": true,
+   "detail": "GitHub 授权"
+  },
+  {
+   "name": "/oauth/github [anon @320]",
+   "ok": true,
+   "detail": "GitHub 授权"
+  },
+  {
+   "name": "/sign-in [anon @390]",
+   "ok": true,
+   "detail": "登录"
+  },
+  {
+   "name": "/sign-in [anon @320]",
+   "ok": true,
+   "detail": "登录"
+  },
+  {
+   "name": "/sign-up [anon @390]",
+   "ok": true,
+   "detail": "创建账号"
+  },
+  {
+   "name": "/sign-up [anon @320]",
+   "ok": true,
+   "detail": "创建账号"
+  },
+  {
+   "name": "/forgot-password [anon @390]",
+   "ok": true,
+   "detail": "找回密码"
+  },
+  {
+   "name": "/forgot-password [anon @320]",
+   "ok": true,
+   "detail": "找回密码"
+  },
+  {
+   "name": "/reset [anon @390]",
+   "ok": true,
+   "detail": "链接无效"
+  },
+  {
+   "name": "/reset [anon @320]",
+   "ok": true,
+   "detail": "链接无效"
+  },
+  {
+   "name": "/user/reset [anon @390]",
+   "ok": true,
+   "detail": "链接无效"
+  },
+  {
+   "name": "/user/reset [anon @320]",
+   "ok": true,
+   "detail": "链接无效"
+  },
+  {
+   "name": "/otp [anon @390]",
+   "ok": true,
+   "detail": "登录"
+  },
+  {
+   "name": "/otp [anon @320]",
+   "ok": true,
+   "detail": "登录"
+  },
+  {
+   "name": "/oauth [anon @390]",
+   "ok": true,
+   "detail": "微信登录"
+  },
+  {
+   "name": "/oauth [anon @320]",
+   "ok": true,
+   "detail": "微信登录"
+  },
+  {
+   "name": "/401 [anon @390]",
+   "ok": true,
+   "detail": "需要登录"
+  },
+  {
+   "name": "/401 [anon @320]",
+   "ok": true,
+   "detail": "需要登录"
+  },
+  {
+   "name": "/403 [anon @390]",
+   "ok": true,
+   "detail": "没有访问权限"
+  },
+  {
+   "name": "/403 [anon @320]",
+   "ok": true,
+   "detail": "没有访问权限"
+  },
+  {
+   "name": "/404 [anon @390]",
+   "ok": true,
+   "detail": "页面不存在"
+  },
+  {
+   "name": "/404 [anon @320]",
+   "ok": true,
+   "detail": "页面不存在"
+  },
+  {
+   "name": "/500 [anon @390]",
+   "ok": true,
+   "detail": "服务器出错了"
+  },
+  {
+   "name": "/500 [anon @320]",
+   "ok": true,
+   "detail": "服务器出错了"
+  },
+  {
+   "name": "/503 [anon @390]",
+   "ok": true,
+   "detail": "系统维护中"
+  },
+  {
+   "name": "/503 [anon @320]",
+   "ok": true,
+   "detail": "系统维护中"
+  },
+  {
+   "name": "/dashboard/overview [demo @390]",
+   "ok": true,
+   "detail": "你好，演示用户"
+  },
+  {
+   "name": "/dashboard/overview [demo @320]",
+   "ok": true,
+   "detail": "你好，演示用户"
+  },
+  {
+   "name": "/dashboard/models [demo @390]",
+   "ok": true,
+   "detail": "数据看板"
+  },
+  {
+   "name": "/dashboard/models [demo @320]",
+   "ok": true,
+   "detail": "数据看板"
+  },
+  {
+   "name": "/dashboard/flow [demo @390]",
+   "ok": true,
+   "detail": "数据看板"
+  },
+  {
+   "name": "/dashboard/flow [demo @320]",
+   "ok": true,
+   "detail": "数据看板"
+  },
+  {
+   "name": "/dashboard/users [admin @390]",
+   "ok": true,
+   "detail": "数据看板"
+  },
+  {
+   "name": "/dashboard/users [admin @320]",
+   "ok": true,
+   "detail": "数据看板"
+  },
+  {
+   "name": "/keys [demo @390]",
+   "ok": true,
+   "detail": "API 令牌"
+  },
+  {
+   "name": "/keys [demo @320]",
+   "ok": true,
+   "detail": "API 令牌"
+  },
+  {
+   "name": "/usage-logs/common [demo @390]",
+   "ok": true,
+   "detail": "使用日志"
+  },
+  {
+   "name": "/usage-logs/common [demo @320]",
+   "ok": true,
+   "detail": "使用日志"
+  },
+  {
+   "name": "/usage-logs/drawing [demo @390]",
+   "ok": true,
+   "detail": "绘图日志"
+  },
+  {
+   "name": "/usage-logs/drawing [demo @320]",
+   "ok": true,
+   "detail": "绘图日志"
+  },
+  {
+   "name": "/usage-logs/task [demo @390]",
+   "ok": true,
+   "detail": "任务日志"
+  },
+  {
+   "name": "/usage-logs/task [demo @320]",
+   "ok": true,
+   "detail": "任务日志"
+  },
+  {
+   "name": "/usage-logs/audit [demo @390]",
+   "ok": true,
+   "detail": "审计日志"
+  },
+  {
+   "name": "/usage-logs/audit [demo @320]",
+   "ok": true,
+   "detail": "审计日志"
+  },
+  {
+   "name": "/wallet [demo @390]",
+   "ok": true,
+   "detail": "钱包"
+  },
+  {
+   "name": "/wallet [demo @320]",
+   "ok": true,
+   "detail": "钱包"
+  },
+  {
+   "name": "/profile [demo @390]",
+   "ok": true,
+   "detail": "个人资料"
+  },
+  {
+   "name": "/profile [demo @320]",
+   "ok": true,
+   "detail": "个人资料"
+  },
+  {
+   "name": "/security [demo @390]",
+   "ok": true,
+   "detail": "安全与访问"
+  },
+  {
+   "name": "/security [demo @320]",
+   "ok": true,
+   "detail": "安全与访问"
+  },
+  {
+   "name": "/playground [demo @390]",
+   "ok": true,
+   "detail": "操练场"
+  },
+  {
+   "name": "/playground [demo @320]",
+   "ok": true,
+   "detail": "操练场"
+  },
+  {
+   "name": "/chat/0 [demo @390]",
+   "ok": true,
+   "detail": "NextChat 示例"
+  },
+  {
+   "name": "/chat/0 [demo @320]",
+   "ok": true,
+   "detail": "NextChat 示例"
+  },
+  {
+   "name": "/chat2link [demo @390]",
+   "ok": true,
+   "detail": "跳转聊天"
+  },
+  {
+   "name": "/chat2link [demo @320]",
+   "ok": true,
+   "detail": "跳转聊天"
+  },
+  {
+   "name": "/channels [admin @390]",
+   "ok": true,
+   "detail": "渠道管理"
+  },
+  {
+   "name": "/channels [admin @320]",
+   "ok": true,
+   "detail": "渠道管理"
+  },
+  {
+   "name": "/models/metadata [admin @390]",
+   "ok": true,
+   "detail": "模型管理"
+  },
+  {
+   "name": "/models/metadata [admin @320]",
+   "ok": true,
+   "detail": "模型管理"
+  },
+  {
+   "name": "/models/vendors [admin @390]",
+   "ok": true,
+   "detail": "模型管理"
+  },
+  {
+   "name": "/models/vendors [admin @320]",
+   "ok": true,
+   "detail": "模型管理"
+  },
+  {
+   "name": "/models/deployments [admin @390]",
+   "ok": true,
+   "detail": "模型管理"
+  },
+  {
+   "name": "/models/deployments [admin @320]",
+   "ok": true,
+   "detail": "模型管理"
+  },
+  {
+   "name": "/users [admin @390]",
+   "ok": true,
+   "detail": "用户管理"
+  },
+  {
+   "name": "/users [admin @320]",
+   "ok": true,
+   "detail": "用户管理"
+  },
+  {
+   "name": "/redemption-codes [admin @390]",
+   "ok": true,
+   "detail": "兑换码"
+  },
+  {
+   "name": "/redemption-codes [admin @320]",
+   "ok": true,
+   "detail": "兑换码"
+  },
+  {
+   "name": "/subscriptions [admin @390]",
+   "ok": true,
+   "detail": "订阅套餐"
+  },
+  {
+   "name": "/subscriptions [admin @320]",
+   "ok": true,
+   "detail": "订阅套餐"
+  },
+  {
+   "name": "/system-info [root @390]",
+   "ok": true,
+   "detail": "系统信息"
+  },
+  {
+   "name": "/system-info [root @320]",
+   "ok": true,
+   "detail": "系统信息"
+  },
+  {
+   "name": "/task-plugins [root @390]",
+   "ok": true,
+   "detail": "插件"
+  },
+  {
+   "name": "/task-plugins [root @320]",
+   "ok": true,
+   "detail": "插件"
+  },
+  {
+   "name": "/request-processing [root @390]",
+   "ok": true,
+   "detail": "请求处理"
+  },
+  {
+   "name": "/request-processing [root @320]",
+   "ok": true,
+   "detail": "请求处理"
+  },
+  {
+   "name": "/errors/not-found [demo @390]",
+   "ok": true,
+   "detail": "页面不存在"
+  },
+  {
+   "name": "/errors/not-found [demo @320]",
+   "ok": true,
+   "detail": "页面不存在"
+  },
+  {
+   "name": "/oauth/plugin/demo-plugin/callback [admin @390]",
+   "ok": true,
+   "detail": "插件授权：demo-plugin"
+  },
+  {
+   "name": "/oauth/plugin/demo-plugin/callback [admin @320]",
+   "ok": true,
+   "detail": "插件授权：demo-plugin"
+  },
+  {
+   "name": "/system-settings/site/system-info [root @390]",
+   "ok": true,
+   "detail": "站点信息"
+  },
+  {
+   "name": "/system-settings/site/system-info [root @320]",
+   "ok": true,
+   "detail": "站点信息"
+  },
+  {
+   "name": "/system-settings/site/notice [root @390]",
+   "ok": true,
+   "detail": "公告通知"
+  },
+  {
+   "name": "/system-settings/site/notice [root @320]",
+   "ok": true,
+   "detail": "公告通知"
+  },
+  {
+   "name": "/system-settings/site/header-navigation [root @390]",
+   "ok": true,
+   "detail": "顶栏导航"
+  },
+  {
+   "name": "/system-settings/site/header-navigation [root @320]",
+   "ok": true,
+   "detail": "顶栏导航"
+  },
+  {
+   "name": "/system-settings/site/sidebar-modules [root @390]",
+   "ok": true,
+   "detail": "侧栏模块"
+  },
+  {
+   "name": "/system-settings/site/sidebar-modules [root @320]",
+   "ok": true,
+   "detail": "侧栏模块"
+  },
+  {
+   "name": "/system-settings/auth/basic-auth [root @390]",
+   "ok": true,
+   "detail": "基础认证"
+  },
+  {
+   "name": "/system-settings/auth/basic-auth [root @320]",
+   "ok": true,
+   "detail": "基础认证"
+  },
+  {
+   "name": "/system-settings/auth/oauth [root @390]",
+   "ok": true,
+   "detail": "OAuth 登录"
+  },
+  {
+   "name": "/system-settings/auth/oauth [root @320]",
+   "ok": true,
+   "detail": "OAuth 登录"
+  },
+  {
+   "name": "/system-settings/auth/passkey [root @390]",
+   "ok": true,
+   "detail": "Passkey"
+  },
+  {
+   "name": "/system-settings/auth/passkey [root @320]",
+   "ok": true,
+   "detail": "Passkey"
+  },
+  {
+   "name": "/system-settings/auth/bot-protection [root @390]",
+   "ok": true,
+   "detail": "人机验证"
+  },
+  {
+   "name": "/system-settings/auth/bot-protection [root @320]",
+   "ok": true,
+   "detail": "人机验证"
+  },
+  {
+   "name": "/system-settings/auth/custom-oauth [root @390]",
+   "ok": true,
+   "detail": "自定义 OAuth"
+  },
+  {
+   "name": "/system-settings/auth/custom-oauth [root @320]",
+   "ok": true,
+   "detail": "自定义 OAuth"
+  },
+  {
+   "name": "/system-settings/billing/quota [root @390]",
+   "ok": true,
+   "detail": "额度"
+  },
+  {
+   "name": "/system-settings/billing/quota [root @320]",
+   "ok": true,
+   "detail": "额度"
+  },
+  {
+   "name": "/system-settings/billing/currency [root @390]",
+   "ok": true,
+   "detail": "货币与显示"
+  },
+  {
+   "name": "/system-settings/billing/currency [root @320]",
+   "ok": true,
+   "detail": "货币与显示"
+  },
+  {
+   "name": "/system-settings/billing/model-pricing [root @390]",
+   "ok": true,
+   "detail": "模型定价"
+  },
+  {
+   "name": "/system-settings/billing/model-pricing [root @320]",
+   "ok": true,
+   "detail": "模型定价"
+  },
+  {
+   "name": "/system-settings/billing/group-pricing [root @390]",
+   "ok": true,
+   "detail": "分组定价"
+  },
+  {
+   "name": "/system-settings/billing/group-pricing [root @320]",
+   "ok": true,
+   "detail": "分组定价"
+  },
+  {
+   "name": "/system-settings/billing/payment [root @390]",
+   "ok": true,
+   "detail": "支付"
+  },
+  {
+   "name": "/system-settings/billing/payment [root @320]",
+   "ok": true,
+   "detail": "支付"
+  },
+  {
+   "name": "/system-settings/billing/checkin [root @390]",
+   "ok": true,
+   "detail": "签到"
+  },
+  {
+   "name": "/system-settings/billing/checkin [root @320]",
+   "ok": true,
+   "detail": "签到"
+  },
+  {
+   "name": "/system-settings/models/global [root @390]",
+   "ok": true,
+   "detail": "全局模型配置"
+  },
+  {
+   "name": "/system-settings/models/global [root @320]",
+   "ok": true,
+   "detail": "全局模型配置"
+  },
+  {
+   "name": "/system-settings/models/gemini [root @390]",
+   "ok": true,
+   "detail": "Gemini"
+  },
+  {
+   "name": "/system-settings/models/gemini [root @320]",
+   "ok": true,
+   "detail": "Gemini"
+  },
+  {
+   "name": "/system-settings/models/claude [root @390]",
+   "ok": true,
+   "detail": "Claude"
+  },
+  {
+   "name": "/system-settings/models/claude [root @320]",
+   "ok": true,
+   "detail": "Claude"
+  },
+  {
+   "name": "/system-settings/models/grok [root @390]",
+   "ok": true,
+   "detail": "Grok"
+  },
+  {
+   "name": "/system-settings/models/grok [root @320]",
+   "ok": true,
+   "detail": "Grok"
+  },
+  {
+   "name": "/system-settings/models/model-deployment [root @390]",
+   "ok": true,
+   "detail": "模型部署"
+  },
+  {
+   "name": "/system-settings/models/model-deployment [root @320]",
+   "ok": true,
+   "detail": "模型部署"
+  },
+  {
+   "name": "/system-settings/request-policies/routing [root @390]",
+   "ok": true,
+   "detail": "路由与重试"
+  },
+  {
+   "name": "/system-settings/request-policies/routing [root @320]",
+   "ok": true,
+   "detail": "路由与重试"
+  },
+  {
+   "name": "/system-settings/request-policies/health [root @390]",
+   "ok": true,
+   "detail": "渠道健康"
+  },
+  {
+   "name": "/system-settings/request-policies/health [root @320]",
+   "ok": true,
+   "detail": "渠道健康"
+  },
+  {
+   "name": "/system-settings/security/rate-limit [root @390]",
+   "ok": true,
+   "detail": "速率限制"
+  },
+  {
+   "name": "/system-settings/security/rate-limit [root @320]",
+   "ok": true,
+   "detail": "速率限制"
+  },
+  {
+   "name": "/system-settings/security/ssrf [root @390]",
+   "ok": true,
+   "detail": "SSRF 防护"
+  },
+  {
+   "name": "/system-settings/security/ssrf [root @320]",
+   "ok": true,
+   "detail": "SSRF 防护"
+  },
+  {
+   "name": "/system-settings/security/token-limits [root @390]",
+   "ok": true,
+   "detail": "令牌限制"
+  },
+  {
+   "name": "/system-settings/security/token-limits [root @320]",
+   "ok": true,
+   "detail": "令牌限制"
+  },
+  {
+   "name": "/system-settings/content/dashboard [root @390]",
+   "ok": true,
+   "detail": "控制台面板"
+  },
+  {
+   "name": "/system-settings/content/dashboard [root @320]",
+   "ok": true,
+   "detail": "控制台面板"
+  },
+  {
+   "name": "/system-settings/content/announcements [root @390]",
+   "ok": true,
+   "detail": "系统公告"
+  },
+  {
+   "name": "/system-settings/content/announcements [root @320]",
+   "ok": true,
+   "detail": "系统公告"
+  },
+  {
+   "name": "/system-settings/content/api-info [root @390]",
+   "ok": true,
+   "detail": "API 地址"
+  },
+  {
+   "name": "/system-settings/content/api-info [root @320]",
+   "ok": true,
+   "detail": "API 地址"
+  },
+  {
+   "name": "/system-settings/content/faq [root @390]",
+   "ok": true,
+   "detail": "常见问题"
+  },
+  {
+   "name": "/system-settings/content/faq [root @320]",
+   "ok": true,
+   "detail": "常见问题"
+  },
+  {
+   "name": "/system-settings/content/uptime-kuma [root @390]",
+   "ok": true,
+   "detail": "Uptime Kuma"
+  },
+  {
+   "name": "/system-settings/content/uptime-kuma [root @320]",
+   "ok": true,
+   "detail": "Uptime Kuma"
+  },
+  {
+   "name": "/system-settings/content/chat [root @390]",
+   "ok": true,
+   "detail": "聊天预设"
+  },
+  {
+   "name": "/system-settings/content/chat [root @320]",
+   "ok": true,
+   "detail": "聊天预设"
+  },
+  {
+   "name": "/system-settings/content/drawing [root @390]",
+   "ok": true,
+   "detail": "绘图"
+  },
+  {
+   "name": "/system-settings/content/drawing [root @320]",
+   "ok": true,
+   "detail": "绘图"
+  },
+  {
+   "name": "/system-settings/operations/behavior [root @390]",
+   "ok": true,
+   "detail": "系统行为"
+  },
+  {
+   "name": "/system-settings/operations/behavior [root @320]",
+   "ok": true,
+   "detail": "系统行为"
+  },
+  {
+   "name": "/system-settings/operations/alerts [root @390]",
+   "ok": true,
+   "detail": "性能指标"
+  },
+  {
+   "name": "/system-settings/operations/alerts [root @320]",
+   "ok": true,
+   "detail": "性能指标"
+  },
+  {
+   "name": "/system-settings/operations/email [root @390]",
+   "ok": true,
+   "detail": "邮件与通知"
+  },
+  {
+   "name": "/system-settings/operations/email [root @320]",
+   "ok": true,
+   "detail": "邮件与通知"
+  },
+  {
+   "name": "/system-settings/operations/worker [root @390]",
+   "ok": true,
+   "detail": "Worker 代理"
+  },
+  {
+   "name": "/system-settings/operations/worker [root @320]",
+   "ok": true,
+   "detail": "Worker 代理"
+  },
+  {
+   "name": "/system-settings/operations/logs [root @390]",
+   "ok": true,
+   "detail": "日志维护"
+  },
+  {
+   "name": "/system-settings/operations/logs [root @320]",
+   "ok": true,
+   "detail": "日志维护"
+  },
+  {
+   "name": "/system-settings/operations/performance [root @390]",
+   "ok": true,
+   "detail": "性能与缓存"
+  },
+  {
+   "name": "/system-settings/operations/performance [root @320]",
+   "ok": true,
+   "detail": "性能与缓存"
+  },
+  {
+   "name": "/system-settings/operations/update-checker [root @390]",
+   "ok": true,
+   "detail": "系统维护"
+  },
+  {
+   "name": "/system-settings/operations/update-checker [root @320]",
+   "ok": true,
+   "detail": "系统维护"
+  },
+  {
+   "name": "/monitor [anon @390] (KBQ)",
+   "ok": true,
+   "detail": "模型监控"
+  },
+  {
+   "name": "/monitor [anon @320] (KBQ)",
+   "ok": true,
+   "detail": "模型监控"
+  },
+  {
+   "name": "/monitor [demo @390] (KBQ)",
+   "ok": true,
+   "detail": "模型监控"
+  },
+  {
+   "name": "/monitor [demo @320] (KBQ)",
+   "ok": true,
+   "detail": "模型监控"
+  },
+  {
+   "name": "guard /keys as anon",
+   "ok": true,
+   "detail": "→ /sign-in?redirect=%2Fkeys"
+  },
+  {
+   "name": "guard /channels as demo",
+   "ok": true,
+   "detail": "→ /403"
+  },
+  {
+   "name": "guard /dashboard/users as demo",
+   "ok": true,
+   "detail": "→ /403"
+  },
+  {
+   "name": "guard /system-info as admin",
+   "ok": true,
+   "detail": "→ /403"
+  },
+  {
+   "name": "guard /task-plugins as admin",
+   "ok": true,
+   "detail": "→ /403"
+  },
+  {
+   "name": "guard /request-processing as admin",
+   "ok": true,
+   "detail": "→ /403"
+  },
+  {
+   "name": "guard /system-settings/billing/payment as admin",
+   "ok": true,
+   "detail": "→ /403"
+  },
+  {
+   "name": "guard /sign-in as demo",
+   "ok": true,
+   "detail": "→ /dashboard/overview"
+  },
+  {
+   "name": "guard /system-settings/billing/nope as root",
+   "ok": true,
+   "detail": "→ /system-settings/billing/quota"
+  },
+  {
+   "name": "guard /dashboard/nope as demo",
+   "ok": true,
+   "detail": "→ /dashboard/overview"
+  },
+  {
+   "name": "redirect /register",
+   "ok": true,
+   "detail": "→ /sign-up (want /sign-up)"
+  },
+  {
+   "name": "redirect /dashboard",
+   "ok": true,
+   "detail": "→ /dashboard/overview (want /dashboard/overview)"
+  },
+  {
+   "name": "redirect /models",
+   "ok": true,
+   "detail": "→ /models/metadata (want /models/metadata)"
+  },
+  {
+   "name": "redirect /usage-logs",
+   "ok": true,
+   "detail": "→ /usage-logs/common (want /usage-logs/common)"
+  },
+  {
+   "name": "redirect /system-settings",
+   "ok": true,
+   "detail": "→ /system-settings/site/system-info (want /system-settings/site/system-info)"
+  },
+  {
+   "name": "redirect /system-settings/site",
+   "ok": true,
+   "detail": "→ /system-settings/site/system-info (want /system-settings/site/system-info)"
+  },
+  {
+   "name": "redirect /system-settings/auth",
+   "ok": true,
+   "detail": "→ /system-settings/auth/basic-auth (want /system-settings/auth/basic-auth)"
+  },
+  {
+   "name": "redirect /system-settings/billing",
+   "ok": true,
+   "detail": "→ /system-settings/billing/quota (want /system-settings/billing/quota)"
+  },
+  {
+   "name": "redirect /system-settings/models",
+   "ok": true,
+   "detail": "→ /system-settings/models/global (want /system-settings/models/global)"
+  },
+  {
+   "name": "redirect /system-settings/request-policies",
+   "ok": true,
+   "detail": "→ /system-settings/request-policies/routing (want /system-settings/request-policies/routing)"
+  },
+  {
+   "name": "redirect /system-settings/security",
+   "ok": true,
+   "detail": "→ /system-settings/security/rate-limit (want /system-settings/security/rate-limit)"
+  },
+  {
+   "name": "redirect /system-settings/content",
+   "ok": true,
+   "detail": "→ /system-settings/content/dashboard (want /system-settings/content/dashboard)"
+  },
+  {
+   "name": "redirect /system-settings/operations",
+   "ok": true,
+   "detail": "→ /system-settings/operations/behavior (want /system-settings/operations/behavior)"
+  },
+  {
+   "name": "legacy /login",
+   "ok": true,
+   "detail": "→ /sign-in"
+  },
+  {
+   "name": "legacy /console/token",
+   "ok": true,
+   "detail": "→ /keys"
+  },
+  {
+   "name": "legacy /console/log",
+   "ok": true,
+   "detail": "→ /usage-logs/common"
+  },
+  {
+   "name": "legacy /console/topup",
+   "ok": true,
+   "detail": "→ /wallet"
+  },
+  {
+   "name": "legacy /console/channel",
+   "ok": true,
+   "detail": "→ /channels"
+  },
+  {
+   "name": "legacy /console/setting?tab=payment",
+   "ok": true,
+   "detail": "→ /system-settings/billing/payment"
+  },
+  {
+   "name": "legacy /console/chat/1",
+   "ok": true,
+   "detail": "→ /chat/1"
+  },
+  {
+   "name": "theme light applied before paint",
+   "ok": true,
+   "detail": "data-theme=light"
+  },
+  {
+   "name": "theme dark applied before paint",
+   "ok": true,
+   "detail": "data-theme=dark"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+/* 超管系统页私有样式（系统信息 / 插件 / 请求处理）。仅使用 tokens.css 变量。 */
+.kbq-a-section { display: flex; flex-direction: column; gap: var(--sp-3); }
+.kbq-a-section + .kbq-a-section { margin-top: var(--sp-6); }
+.kbq-a-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-2) var(--sp-4); }
+.kbq-a-section-head h2 { font-size: var(--fs-lg); font-weight: 600; margin: 0; }
+.kbq-a-section-head p { margin: 2px 0 0; color: var(--text-3); font-size: var(--fs-sm); }
+.kbq-a-section-head .actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+.kbq-a-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); margin-right: 6px; vertical-align: middle; flex: none; }
+.kbq-a-dot.ok { background: var(--ok); }
+.kbq-a-dot.warn { background: var(--warn); }
+.kbq-a-dot.danger { background: var(--danger); }
+
+.kbq-a-meter { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+.kbq-a-meter .progress { flex: 1; min-width: 48px; }
+.kbq-a-meter .num { font-size: var(--fs-xs); color: var(--text-2); min-width: 3.5em; text-align: right; }
+
+.kbq-a-order { display: inline-flex; align-items: center; gap: 2px; }
+.kbq-a-order .idx { width: 1.6em; text-align: right; font-size: var(--fs-xs); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.kbq-a-order .btn { min-width: 36px; min-height: 36px; }
+.kbq-a-up svg { transform: rotate(-90deg); }
+.kbq-a-down svg { transform: rotate(90deg); }
+
+.kbq-a-checklist { max-height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--r-md); padding: 4px 8px; }
+.kbq-a-checklist .check { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+
+.kbq-a-pre { margin: 0; padding: var(--sp-3); background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--r-md); font-family: var(--font-mono); font-size: var(--fs-xs); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; }
+
+.kbq-a-market { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.kbq-a-market .card { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); min-width: 0; }
+.kbq-a-market h3 { margin: 0; font-size: var(--fs-md); font-weight: 600; overflow-wrap: anywhere; }
+.kbq-a-market .desc { color: var(--text-2); font-size: var(--fs-sm); flex: 1; overflow-wrap: anywhere; }
+.kbq-a-market .foot { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+
+.kbq-a-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.kbq-a-steps li { display: grid; grid-template-columns: 1.6em 1fr; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-md); font-size: var(--fs-sm); }
+.kbq-a-steps .n { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.kbq-a-steps .d { color: var(--text-2); overflow-wrap: anywhere; }
+
+.kbq-a-tabpanel { padding-top: var(--sp-4); }
+.kbq-a-warn { color: var(--warn); }
+.kbq-a-ok { color: var(--ok); }
+
+/* 源码行级 diff（局部滚动，不撑开页面） */
+.kbq-a-diff { max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: var(--r-md); font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.55; }
+.kbq-a-diff-row { display: grid; grid-template-columns: 3.2em 3.2em 1.4em minmax(0, 1fr); min-width: max-content; }
+.kbq-a-diff-row.is-added { background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.kbq-a-diff-row.is-removed { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.kbq-a-diff-no { color: var(--text-3); text-align: right; padding: 0 6px; user-select: none; border-right: 1px solid var(--border); }
+.kbq-a-diff-sign { text-align: center; color: var(--text-3); user-select: none; }
+.kbq-a-diff-text { white-space: pre; padding-right: 12px; }
+.kbq-a-diff-add { color: var(--ok); font-variant-numeric: tabular-nums; }
+.kbq-a-diff-del { color: var(--danger); font-variant-numeric: tabular-nums; }
+.kbq-a-diff-empty { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-5) var(--sp-3); text-align: center; color: var(--text-3); font-size: var(--fs-sm); margin: 0; }
+
+/* 市场文档（README / CHANGELOG） */
+.kbq-a-doc { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); min-width: 0; overflow-x: auto; }
+.kbq-a-doc h1 { font-size: var(--fs-md); margin: 0 0 8px; }
+.kbq-a-doc h2, .kbq-a-doc h3 { font-size: var(--fs-sm); margin: 16px 0 6px; }
+
+/* 批量更新列表 */
+.kbq-a-updates { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--r-md); }
+.kbq-a-updates > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 12px; min-height: 44px; }
+.kbq-a-updates > li + li { border-top: 1px solid var(--border); }
+

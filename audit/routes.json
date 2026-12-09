@@ -1,0 +1,2055 @@
+{
+  "meta": {
+    "project": "new-api (KBQ API) frontend route audit",
+    "version": "v1.0.0-rc.52",
+    "sourceRoot": "new-api-v1.0.0-rc.52/web",
+    "router": "TanStack Router file-based (src/routes) + generated src/routeTree.gen.ts",
+    "generated": "2026-12-08",
+    "method": "rg scan of src/routes + src/routeTree.gen.ts + per-feature section registries + sidebar/menu config; no route invented",
+    "countingRules": {
+      "page": "one entry per distinct reachable URL that renders its own screen (dynamic $section expanded per registry id)",
+      "excludedFromPageCount": "root/pathless layouts (4), redirect-only compat routes (13), query-string states",
+      "layoutsIncluded": false,
+      "redirectsCountedAsPages": false
+    },
+    "totals": {
+      "pages": 87,
+      "publicPages": 21,
+      "userPages": 15,
+      "adminPages": 12,
+      "superAdminPages": 39,
+      "pathlessLayouts": 4,
+      "redirectCompatRoutes": 13,
+      "dynamicTemplates": 11,
+      "routeFiles": 66,
+      "routeTreeUpdateBlocks": 65,
+      "pathBearingRouteNodes": 63,
+      "routeNodesExcludingLayouts": 62,
+      "settingsSections": 39
+    },
+    "referenceManifest": "src/routeTree.gen.ts"
+  },
+  "layouts": [
+    {
+      "id": "root",
+      "file": "new-api-v1.0.0-rc.52/web/src/routes/__root.tsx",
+      "evidence": "__root.tsx:113 createRootRouteWithContext; beforeLoad resolves legacy routes + setup guard",
+      "kind": "pathless-root",
+      "rendersPage": false,
+      "notes": "ThemeProvider/FontProvider/DirectionProvider, notFoundComponent, errorComponent; boot: getSetupStatus -> redirect /setup when not installed; bootstrapAuthentication()"
+    },
+    {
+      "id": "auth-layout",
+      "file": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/route.tsx",
+      "evidence": "(auth)/route.tsx:21 createFileRoute('/(auth)')({}) - no component, pure pathless group",
+      "kind": "pathless-group",
+      "rendersPage": false,
+      "notes": "Only groups /sign-in /sign-up /register /forgot-password /reset /user/reset /otp /oauth"
+    },
+    {
+      "id": "authenticated-layout",
+      "file": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/route.tsx",
+      "evidence": "_authenticated/route.tsx:25 createFileRoute('/_authenticated') + beforeLoad awaits resolveAuthentication(), redirects to /sign-in?redirect=<href>",
+      "kind": "pathless-guard-layout",
+      "rendersPage": false,
+      "notes": "AuthenticatedLayout (sidebar/header); all child pages require a user + access token"
+    },
+    {
+      "id": "system-settings-layout",
+      "file": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/route.tsx",
+      "evidence": "system-settings/route.tsx:25 + beforeLoad requires ROLE.SUPER_ADMIN else /403",
+      "kind": "nested-layout",
+      "rendersPage": false,
+      "notes": "Renders <Outlet/>, provides drill-in sidebar (SYSTEM_SETTINGS_VIEW)"
+    }
+  ],
+  "dynamicTemplates": [
+    {
+      "pattern": "/dashboard/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/dashboard/$section.tsx",
+      "values": [
+        "overview",
+        "models",
+        "flow",
+        "users"
+      ],
+      "validation": "DASHBOARD_SECTION_IDS; unknown -> redirect to default 'overview' (dashboard/$section.tsx:28-35)",
+      "expandsTo": 4
+    },
+    {
+      "pattern": "/models/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/models/$section.tsx",
+      "values": [
+        "metadata",
+        "vendors",
+        "deployments"
+      ],
+      "validation": "role<ADMIN -> /403; MODELS_SECTION_IDS; unknown -> default 'metadata'",
+      "expandsTo": 3
+    },
+    {
+      "pattern": "/usage-logs/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/usage-logs/$section.tsx",
+      "values": [
+        "common",
+        "drawing",
+        "task"
+      ],
+      "validation": "isUsageLogsSectionId; unknown -> default 'common'; drops ?type unless section=common",
+      "expandsTo": 3
+    },
+    {
+      "pattern": "/system-settings/site/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "values": [
+        "system-info",
+        "notice",
+        "header-navigation",
+        "sidebar-modules"
+      ],
+      "validation": "section registry of site; unknown -> default section",
+      "expandsTo": 4
+    },
+    {
+      "pattern": "/system-settings/auth/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "values": [
+        "basic-auth",
+        "oauth",
+        "passkey",
+        "bot-protection",
+        "custom-oauth"
+      ],
+      "validation": "section registry of auth; unknown -> default section",
+      "expandsTo": 5
+    },
+    {
+      "pattern": "/system-settings/billing/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "values": [
+        "quota",
+        "currency",
+        "model-pricing",
+        "group-pricing",
+        "payment",
+        "checkin"
+      ],
+      "validation": "section registry of billing; unknown -> default section",
+      "expandsTo": 6
+    },
+    {
+      "pattern": "/system-settings/models/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "values": [
+        "global",
+        "gemini",
+        "claude",
+        "grok",
+        "model-deployment"
+      ],
+      "validation": "section registry of models; unknown -> default section",
+      "expandsTo": 5
+    },
+    {
+      "pattern": "/system-settings/request-policies/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/request-policies/$section.tsx",
+      "values": [
+        "routing",
+        "health"
+      ],
+      "validation": "section registry of request-policies; unknown -> default section",
+      "expandsTo": 2
+    },
+    {
+      "pattern": "/system-settings/security/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/security/$section.tsx",
+      "values": [
+        "rate-limit",
+        "ssrf",
+        "token-limits"
+      ],
+      "validation": "section registry of security; unknown -> default section",
+      "expandsTo": 3
+    },
+    {
+      "pattern": "/system-settings/content/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "values": [
+        "dashboard",
+        "announcements",
+        "api-info",
+        "faq",
+        "uptime-kuma",
+        "chat",
+        "drawing"
+      ],
+      "validation": "section registry of content; unknown -> default section",
+      "expandsTo": 7
+    },
+    {
+      "pattern": "/system-settings/operations/$section",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "values": [
+        "behavior",
+        "alerts",
+        "email",
+        "worker",
+        "logs",
+        "performance",
+        "update-checker"
+      ],
+      "validation": "section registry of operations; unknown -> default section",
+      "expandsTo": 7
+    }
+  ],
+  "redirects": [
+    {
+      "path": "/register",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/register.tsx",
+      "evidence": "register.tsx:21 beforeLoad throws redirect to /sign-up keeping search",
+      "target": "/sign-up",
+      "kind": "compat-redirect",
+      "notes": "Legacy new-api register path; no UI of its own"
+    },
+    {
+      "path": "/dashboard",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/dashboard/index.tsx",
+      "evidence": "dashboard/index.tsx:23 redirect to /dashboard/$section with DASHBOARD_DEFAULT_SECTION",
+      "target": "/dashboard/overview",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/models",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/models/index.tsx",
+      "evidence": "models/index.tsx:25 guard role<ADMIN -> /403; then redirect to /models/$section",
+      "target": "/models/metadata",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/usage-logs",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/usage-logs/index.tsx",
+      "evidence": "usage-logs/index.tsx:23 redirect to /usage-logs/$section (default common)",
+      "target": "/usage-logs/common",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/index.tsx",
+      "evidence": "system-settings/index.tsx:21 redirect to /system-settings/site",
+      "target": "/system-settings/site",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings/site",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/site/index.tsx",
+      "evidence": "site/index.tsx redirect to /system-settings/site/$section (default system-info)",
+      "target": "/system-settings/site/system-info",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings/auth",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/auth/index.tsx",
+      "evidence": "auth/index.tsx redirect to /system-settings/auth/$section (default basic-auth)",
+      "target": "/system-settings/auth/basic-auth",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings/billing",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/billing/index.tsx",
+      "evidence": "billing/index.tsx redirect to /system-settings/billing/$section (default quota)",
+      "target": "/system-settings/billing/quota",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings/models",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/models/index.tsx",
+      "evidence": "models/index.tsx redirect to /system-settings/models/$section (default global)",
+      "target": "/system-settings/models/global",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings/request-policies",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/request-policies/index.tsx",
+      "evidence": "request-policies/index.tsx redirect to /system-settings/request-policies/$section (default routing)",
+      "target": "/system-settings/request-policies/routing",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings/security",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/security/index.tsx",
+      "evidence": "security/index.tsx redirect to /system-settings/security/$section (default rate-limit)",
+      "target": "/system-settings/security/rate-limit",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings/content",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/index.tsx",
+      "evidence": "content/index.tsx redirect to /system-settings/content/$section (default dashboard)",
+      "target": "/system-settings/content/dashboard",
+      "kind": "index-redirect"
+    },
+    {
+      "path": "/system-settings/operations",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/index.tsx",
+      "evidence": "operations/index.tsx redirect to /system-settings/operations/$section (default behavior)",
+      "target": "/system-settings/operations/behavior",
+      "kind": "index-redirect"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "home",
+      "title": "Landing / Home",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/index.tsx",
+      "evidence": "index.tsx:23 createFileRoute('/') -> component Home",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/home",
+      "flows": [
+        "hero (terminal demo)",
+        "features",
+        "how-it-works",
+        "stats",
+        "cta",
+        "content from GET /api/home_page_content (features/home/api.ts)"
+      ],
+      "notes": "Public marketing shell; header shows Home/Console/Model Square/Rankings/Docs/About from HeaderNavModules (hooks/use-top-nav-links.ts:67-100)."
+    },
+    {
+      "id": "about",
+      "path": "/about",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "about",
+      "title": "About",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/about/index.tsx",
+      "evidence": "about/index.tsx:23 createFileRoute('/about/')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/about",
+      "flows": [
+        "markdown/HTML content from GET /api/about"
+      ],
+      "notes": "Also linked from home header nav; empty/error state must be honest."
+    },
+    {
+      "id": "pricing",
+      "path": "/pricing",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "pricing",
+      "title": "Model Square / Pricing",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/pricing/index.tsx",
+      "evidence": "pricing/index.tsx:39 createFileRoute('/pricing/'); beforeLoad: module gate 'pricing' (nav-modules) + optional requireAuth",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/pricing",
+      "flows": [
+        "toolbar: search, vendor/group/quotaType/endpointType/tag filters, sort, tokenUnit M/K, rechargePrice",
+        "view toggle card|table (URL ?view=)",
+        "model card grid + pricing table + sidebar",
+        "perf badge, billing mode badge, cached price cell",
+        "empty state + loading skeleton"
+      ],
+      "notes": "Search params zod schema at pricing/index.tsx:27-38. Gate: HeaderNavModules.pricing {enabled, requireAuth}."
+    },
+    {
+      "id": "pricing-model",
+      "path": "/pricing/$modelId",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "pricing",
+      "title": "Model detail",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/pricing/$modelId/index.tsx",
+      "evidence": "pricing/$modelId/index.tsx:39 createFileRoute('/pricing/\\$modelId/'); same module gate",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/pricing",
+      "flows": [
+        "model header + price breakdown",
+        "API snippet tabs (model-details-api)",
+        "apps/integrations (model-details-apps)",
+        "performance charts + uptime sparkline (performance-metrics)",
+        "dynamic/tiered billing expression rendering"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "rankings",
+      "path": "/rankings",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "rankings",
+      "title": "Rankings / Leaderboard",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/rankings/index.tsx",
+      "evidence": "rankings/index.tsx:33 createFileRoute('/rankings/'); module gate 'rankings'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/rankings",
+      "flows": [
+        "period tabs today|week|month|year (?period=)",
+        "hero pulse",
+        "model leaderboard",
+        "market share section",
+        "models section"
+      ],
+      "notes": "HeaderNavModules.rankings can be disabled or require auth."
+    },
+    {
+      "id": "setup",
+      "path": "/setup",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "setup",
+      "title": "Installation wizard",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/setup/index.tsx",
+      "evidence": "setup/index.tsx:24 createFileRoute('/setup/'); beforeLoad GET /api/setup and redirects '/' when already installed",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/setup",
+      "flows": [
+        "step 0 Database (shows detected DB/status)",
+        "step 1 Admin account (validated)",
+        "step 2 Usage mode (self-use / demo site)",
+        "step 3 Complete",
+        "StepNavigation + submit POST /api/setup"
+      ],
+      "notes": "Root layout also redirects here when /api/setup returns status=false (__root.tsx:124-140)."
+    },
+    {
+      "id": "privacy-policy",
+      "path": "/privacy-policy",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "legal",
+      "title": "Privacy Policy",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/privacy-policy.tsx",
+      "evidence": "privacy-policy.tsx:23 createFileRoute('/privacy-policy')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/legal",
+      "flows": [
+        "GET /api/privacy-policy; legal-document renderer (markdown/HTML)"
+      ],
+      "notes": "Enabled flag status.privacy_policy_enabled controls sign-up link."
+    },
+    {
+      "id": "user-agreement",
+      "path": "/user-agreement",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "legal",
+      "title": "User Agreement",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/user-agreement.tsx",
+      "evidence": "user-agreement.tsx:23 createFileRoute('/user-agreement')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/legal",
+      "flows": [
+        "GET /api/user-agreement; legal-document renderer"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "oauth-callback",
+      "path": "/oauth/$provider",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "auth",
+      "title": "Third-party OAuth callback",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/oauth/$provider.tsx",
+      "evidence": "oauth/$provider.tsx:277 createFileRoute('/oauth/\\$provider'); modes login|bind|verify (lines 88-100)",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/auth",
+      "flows": [
+        "login exchange GET /api/oauth/{provider}?code&state",
+        "bind mode (popup postMessage OAuth_POPUP_RESULT_MESSAGE)",
+        "verify mode (security proof)",
+        "telegram_bind=success|error query handling",
+        "OAuthCallbackScreen progress/error UI",
+        "redirect sanitization via sanitizeAuthRedirect"
+      ],
+      "notes": "Providers: github, discord, oidc, linuxdo, telegram, wechat + custom providers from status.custom_oauth_providers."
+    },
+    {
+      "id": "sign-in",
+      "path": "/sign-in",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "auth",
+      "title": "Sign in",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/sign-in.tsx",
+      "evidence": "sign-in.tsx:31 createFileRoute('/(auth)/sign-in'); beforeLoad resolveAuthentication + redirect if already signed in; ?redirect=",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/auth",
+      "flows": [
+        "username/password form (user-auth-form)",
+        "OAuth provider buttons (github/discord/oidc/linuxdo/wechat/custom)",
+        "Telegram login dialog",
+        "Turnstile captcha",
+        "passkey login",
+        "2FA challenge + OTP redirect",
+        "password encryption (auth/lib/password-encryption.ts)",
+        "legal consent footer"
+      ],
+      "notes": "Password login can be disabled by status.password_login_enabled; redirect param sanitized."
+    },
+    {
+      "id": "sign-up",
+      "path": "/sign-up",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "auth",
+      "title": "Sign up",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/sign-up.tsx",
+      "evidence": "sign-up.tsx:24 createFileRoute('/(auth)/sign-up'); redirects signed-in users to /dashboard",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/auth",
+      "flows": [
+        "registration form (sign-up-form)",
+        "email verification code flow (use-email-verification)",
+        "invite/aff code field",
+        "Turnstile",
+        "legal consent (terms footer) + password rules validation"
+      ],
+      "notes": "Guarded by status.register_enabled / password_register_enabled / email_verification."
+    },
+    {
+      "id": "forgot-password",
+      "path": "/forgot-password",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "auth",
+      "title": "Forgot password",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/forgot-password.tsx",
+      "evidence": "forgot-password.tsx:23 createFileRoute('/(auth)/forgot-password')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/auth",
+      "flows": [
+        "email form -> send reset mail",
+        "success/error states",
+        "Turnstile"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "reset",
+      "path": "/reset",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "auth",
+      "title": "Reset password (?email=&token=)",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/reset.tsx",
+      "evidence": "reset.tsx:26 createFileRoute('/(auth)/reset') -> ResetPasswordConfirm with search email/token",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/auth",
+      "flows": [
+        "new password + confirm",
+        "token/email missing state",
+        "success redirect to /sign-in"
+      ],
+      "notes": "Same component as /user/reset but a distinct URL used by different mail templates."
+    },
+    {
+      "id": "user-reset",
+      "path": "/user/reset",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "auth",
+      "title": "Reset password (user path)",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/user/reset.tsx",
+      "evidence": "user/reset.tsx:26 createFileRoute('/(auth)/user/reset')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/auth",
+      "flows": [
+        "identical ResetPasswordConfirm flow; must not be dropped as 'duplicate'"
+      ],
+      "notes": "Kept for backend mail links; both paths must resolve."
+    },
+    {
+      "id": "otp",
+      "path": "/otp",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "auth",
+      "title": "Two-factor / OTP challenge",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/otp.tsx",
+      "evidence": "otp.tsx:23 createFileRoute('/(auth)/otp') -> component Otp",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/auth",
+      "flows": [
+        "6-digit OTP input (input-otp)",
+        "backup code entry",
+        "resend/lockout states",
+        "redirect back to ?redirect"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "wechat-oauth",
+      "path": "/oauth",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "auth",
+      "title": "WeChat OAuth landing",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(auth)/oauth.tsx",
+      "evidence": "oauth.tsx:67 createFileRoute('/(auth)/oauth'); reads provider/code/state/redirect",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/auth",
+      "flows": [
+        "wechatLoginByCode(code) -> applyAuthBundle -> navigate",
+        "failure -> /sign-in with toast"
+      ],
+      "notes": "Renders null; a pure side-effect route. Easy to miss because it looks empty."
+    },
+    {
+      "id": "error-401",
+      "path": "/401",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "errors",
+      "title": "401 Unauthorized",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(errors)/401.tsx",
+      "evidence": "(errors)/401.tsx:23 createFileRoute('/(errors)/401') path '/401'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/errors",
+      "flows": [
+        "error screen with illustration, message, back-home action"
+      ],
+      "notes": "Standalone routes outside the authenticated layout (own full-page styling)."
+    },
+    {
+      "id": "error-403",
+      "path": "/403",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "errors",
+      "title": "403 Forbidden",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(errors)/403.tsx",
+      "evidence": "(errors)/403.tsx:23 createFileRoute('/(errors)/403') path '/403'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/errors",
+      "flows": [
+        "error screen with illustration, message, back-home action"
+      ],
+      "notes": "Standalone routes outside the authenticated layout (own full-page styling)."
+    },
+    {
+      "id": "error-404",
+      "path": "/404",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "errors",
+      "title": "404 Not found",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(errors)/404.tsx",
+      "evidence": "(errors)/404.tsx:23 createFileRoute('/(errors)/404') path '/404'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/errors",
+      "flows": [
+        "error screen with illustration, message, back-home action"
+      ],
+      "notes": "Standalone routes outside the authenticated layout (own full-page styling)."
+    },
+    {
+      "id": "error-500",
+      "path": "/500",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "errors",
+      "title": "500 Internal server error",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(errors)/500.tsx",
+      "evidence": "(errors)/500.tsx:23 createFileRoute('/(errors)/500') path '/500'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/errors",
+      "flows": [
+        "error screen with illustration, message, back-home action"
+      ],
+      "notes": "Standalone routes outside the authenticated layout (own full-page styling)."
+    },
+    {
+      "id": "error-503",
+      "path": "/503",
+      "kind": "page",
+      "access": "public",
+      "roleMin": 0,
+      "module": "errors",
+      "title": "503 Service unavailable / maintenance",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/(errors)/503.tsx",
+      "evidence": "(errors)/503.tsx:23 createFileRoute('/(errors)/503') path '/503'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/errors",
+      "flows": [
+        "error screen with illustration, message, back-home action"
+      ],
+      "notes": "Standalone routes outside the authenticated layout (own full-page styling)."
+    },
+    {
+      "id": "dashboard.overview",
+      "path": "/dashboard/overview",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "dashboard",
+      "title": "Overview",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/dashboard/$section.tsx",
+      "evidence": "dashboard/$section.tsx:27 createFileRoute; section id 'overview' in dashboard/section-registry.tsx:28, default section",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/dashboard",
+      "flows": [
+        "summary stat cards",
+        "announcements panel + announcement detail dialog",
+        "API info panel (copy base URLs)",
+        "FAQ panel",
+        "uptime panel",
+        "performance health panel",
+        "visibility toggle (show/hide panels)"
+      ],
+      "notes": "Panel visibility is user-toggleable; announcements/faq/api-info come from system settings content."
+    },
+    {
+      "id": "dashboard.models",
+      "path": "/dashboard/models",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "dashboard",
+      "title": "Model call analytics",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/dashboard/$section.tsx",
+      "evidence": "dashboard/section-registry.tsx:33 id 'models'; SECTION_META in dashboard/index.tsx:184-200",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/dashboard",
+      "flows": [
+        "time range + granularity (DEFAULT_TIME_GRANULARITY)",
+        "filters dialog (model/group/channel/user)",
+        "log stat cards (count/quota/tokens/cache read/cache creation/avg rpm/avg tpm)",
+        "model charts (trend, share)",
+        "consumption distribution chart",
+        "performance overview",
+        "chart preferences (persisted)",
+        "export"
+      ],
+      "notes": "Lazy-loaded chart chunks; must handle empty data and API failure."
+    },
+    {
+      "id": "dashboard.flow",
+      "path": "/dashboard/flow",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "dashboard",
+      "title": "Request flow",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/dashboard/$section.tsx",
+      "evidence": "dashboard/section-registry.tsx:38 id 'flow'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/dashboard",
+      "flows": [
+        "flow graph (flow-charts)",
+        "node filter (flow-node-filter)",
+        "GET /api/data/flow (admin) vs /api/data/flow/self"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dashboard.users",
+      "path": "/dashboard/users",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "dashboard",
+      "title": "User analytics",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/dashboard/$section.tsx",
+      "evidence": "dashboard/section-registry.tsx:43 id 'users' + adminOnly:true (line 44)",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/dashboard",
+      "flows": [
+        "user growth/activity charts (user-charts)",
+        "GET /api/data/users",
+        "same filter/time controls"
+      ],
+      "notes": "Registry marks adminOnly and nav filters it, but the route beforeLoad does NOT block role<ADMIN; a user can open the URL and the API rejects. New app must show an honest 403/permission state."
+    },
+    {
+      "id": "keys",
+      "path": "/keys",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "keys",
+      "title": "API keys",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/keys/index.tsx",
+      "evidence": "keys/index.tsx:36 createFileRoute('/_authenticated/keys/')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/keys",
+      "flows": [
+        "table columns: name/status/API key/remain quota/group/model limits/IP restriction/created/expires",
+        "create + edit drawer (name, quota or unlimited, expiry, group, auto group mode + auto_groups, model limits, IP allowlist, allow_user_quota_query, cross_group_retry, tokenCount)",
+        "delete dialog",
+        "bulk delete dialog",
+        "bulk enable/disable",
+        "copy key",
+        "CC-switch dialog (export to client config)",
+        "filters: keyword/group/status + pagination",
+        "quota cell + group cell + timestamp cell"
+      ],
+      "notes": "key value is masked with reveal/copy; never render full key by default."
+    },
+    {
+      "id": "usage-logs.common",
+      "path": "/usage-logs/common",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "usage-logs",
+      "title": "Common logs",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/usage-logs/$section.tsx",
+      "evidence": "usage-logs/$section.tsx:52; section id 'common' at usage-logs/section-registry.tsx:26; search schema lines 27-51",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/usage-logs",
+      "flows": [
+        "filters: type(0-7)/model/token/channel/group/username/requestId/upstreamRequestId/time range/page",
+        "admin view scope switch all|self (useLogsViewScope)",
+        "details dialog",
+        "prompt dialog",
+        "image dialog",
+        "audio preview dialog",
+        "fail reason dialog",
+        "user info dialog (admin)",
+        "export logs dialog",
+        "mobile card list",
+        "cache stats dialog"
+      ],
+      "notes": "Rows differ by type (top-up, consume, manage, system, error...). Drawing/task tabs are separate routes."
+    },
+    {
+      "id": "usage-logs.drawing",
+      "path": "/usage-logs/drawing",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "usage-logs",
+      "title": "Drawing logs",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/usage-logs/$section.tsx",
+      "evidence": "usage-logs/section-registry.tsx:31 id 'drawing'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/usage-logs",
+      "flows": [
+        "Midjourney/drawing task list",
+        "task details dialog",
+        "image preview",
+        "fail reason",
+        "filters + pagination"
+      ],
+      "notes": "Legacy alias /console/midjourney -> /usage-logs/drawing (lib/legacy-route.ts:37)."
+    },
+    {
+      "id": "usage-logs.task",
+      "path": "/usage-logs/task",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "usage-logs",
+      "title": "Task logs",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/usage-logs/$section.tsx",
+      "evidence": "usage-logs/section-registry.tsx:36 id 'task'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/usage-logs",
+      "flows": [
+        "async task list (video/suno/etc.)",
+        "task details dialog",
+        "status/action refresh",
+        "filters + pagination"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "usage-logs.audit",
+      "path": "/usage-logs/audit",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "usage-logs",
+      "title": "Audit logs",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/usage-logs/audit.tsx",
+      "evidence": "usage-logs/audit.tsx:23 createFileRoute('/_authenticated/usage-logs/audit'); admin scope via resolveLogsViewAccess (provider:31-35)",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/usage-logs/audit",
+      "flows": [
+        "audit table (time/user/action/ip)",
+        "details dialog with field/value diff (audit-detail-fields/value)",
+        "filters + pagination",
+        "permission-gated: non-admin sees only self scope"
+      ],
+      "notes": "Visible in sidebar for every user but effectively admin data; keep honest empty/permission state."
+    },
+    {
+      "id": "wallet",
+      "path": "/wallet",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "wallet",
+      "title": "Wallet / top-up",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/wallet/index.tsx",
+      "evidence": "wallet/index.tsx:28 createFileRoute('/_authenticated/wallet/')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/wallet",
+      "flows": [
+        "wallet stats card (balance/used/requests)",
+        "recharge form (amount, discount, payment method)",
+        "payment confirm dialog (alipay/wechat/stripe/creem/waffo/waffo_pancake per PAYMENT_TYPES)",
+        "Creem confirm dialog",
+        "transfer dialog (transfer quota to another user)",
+        "billing history dialog",
+        "affiliate rewards card (invite link, earnings)",
+        "subscription plans card -> purchase dialog (stripe/creem/waffo/balance)"
+      ],
+      "notes": "Legacy /console/topup -> /wallet. Payment requires configured gateway; when unconfigured show unavailable, never fake success."
+    },
+    {
+      "id": "profile",
+      "path": "/profile",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "profile",
+      "title": "Profile & preferences",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/profile/index.tsx",
+      "evidence": "profile/index.tsx:23 createFileRoute('/_authenticated/profile/')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/profile",
+      "flows": [
+        "profile header (avatar/name/role)",
+        "profile settings card (display name, username)",
+        "language preferences card",
+        "sidebar modules card (per-user module toggles)",
+        "check-in calendar card (status.checkin_enabled, Turnstile)",
+        "notification preferences tab"
+      ],
+      "notes": "Check-in is conditional on status.checkin_enabled; quota remind keys quota_remind_enabled/threshold."
+    },
+    {
+      "id": "security",
+      "path": "/security",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "security",
+      "title": "Security & access",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/security/index.tsx",
+      "evidence": "security/index.tsx:23 createFileRoute('/_authenticated/security/')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/security",
+      "flows": [
+        "change password dialog",
+        "2FA setup dialog (QR + secret) / backup codes dialog / disable dialog",
+        "passkey card + registration",
+        "account bindings: email bind, telegram bind, wechat bind (dialogs)",
+        "access tokens card (create/edit/delete + catalog scopes)",
+        "login sessions card + revoke dialogs",
+        "privacy card",
+        "delete account dialog (danger, typed confirmation)"
+      ],
+      "notes": "Sensitive ops use security proof (X-Security-Proof via /api/verify/*) — see CONTRACT-NOTES."
+    },
+    {
+      "id": "playground",
+      "path": "/playground",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "playground",
+      "title": "Playground",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/playground/index.tsx",
+      "evidence": "playground/index.tsx:26; beforeLoad: isSidebarModuleEnabled('chat','playground') else /dashboard",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/playground",
+      "flows": [
+        "model selector + group",
+        "parameter panel (temperature/top_p/max_tokens/stream etc.)",
+        "message list with markdown/KaTeX/code",
+        "streaming response + stop",
+        "edit/regenerate/copy/delete message",
+        "error actions (retry, view details)",
+        "input tools (clear, history)",
+        "localStorage conversation persistence",
+        "empty state"
+      ],
+      "notes": "SSE streaming via lib/streaming; uses user token or selected API key."
+    },
+    {
+      "id": "chat",
+      "path": "/chat/$chatId",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "chat",
+      "title": "Embedded chat preset",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/chat/$chatId.tsx",
+      "evidence": "chat/$chatId.tsx:33 createFileRoute; loader redirects to /dashboard when chatId is not an integer",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/chat",
+      "flows": [
+        "resolve ChatPresets[chatId] from status.Chats",
+        "web preset -> iframe with {{API_KEY}}/server address substitution",
+        "requiresActiveKey path (use-active-chat-key)",
+        "unknown preset -> warning state",
+        "external link presets"
+      ],
+      "notes": "Legacy /console/chat/:id -> /chat/:id (legacy-route.ts:70-73)."
+    },
+    {
+      "id": "chat2link",
+      "path": "/chat2link",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "chat",
+      "title": "Chat quick link",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/chat2link.tsx",
+      "evidence": "chat2link.tsx:30 createFileRoute('/_authenticated/chat2link')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/chat",
+      "flows": [
+        "pick first web preset",
+        "fetch active API key",
+        "redirect to resolved chat URL",
+        "no preset -> toast + fallback"
+      ],
+      "notes": "Pure redirect helper route reachable from command menu / legacy links; easy to miss (no sidebar entry)."
+    },
+    {
+      "id": "channels",
+      "path": "/channels",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "channels",
+      "title": "Channels",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/channels/index.tsx",
+      "evidence": "channels/index.tsx:36; beforeLoad role<ADMIN -> /403; search schema lines 20-35",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/channels",
+      "flows": [
+        "table + card view, priority drag ordering, batch mode",
+        "create/edit drawer with 4 tabs: Connection & Models / Routing & Mapping / Request & Response / Other Settings",
+        "provider picker tabs all|builtin|plugin|gateway|custom",
+        "dialogs: test channel, batch test, balance query, update balance, fetch models, configure models, model mapping batch, param override editor, advanced custom editor (JSON), copy channel, multi-key manage + statistics, codex usage, ollama models, upstream update, tag batch edit, edit tag, inference status, plugin login, status-code risk, passthrough warning, missing models confirm",
+        "row actions: enable/disable, priority, delete, tag",
+        "bulk actions",
+        "filters: keyword/status/type/group/model"
+      ],
+      "notes": "Biggest module (141 files). Plugin channel routes + plugin login callback are part of it."
+    },
+    {
+      "id": "models.metadata",
+      "path": "/models/metadata",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "models",
+      "title": "Model metadata",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/models/$section.tsx",
+      "evidence": "models/$section.tsx:51; beforeLoad role<ADMIN -> /403; id 'metadata' models/section-registry.tsx:26",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/models",
+      "flows": [
+        "models table (name/vendor/status/square status/description/price sync)",
+        "create/edit drawer tabs metadata|pricing|channels & groups",
+        "delete dialog",
+        "view details / view logs dialogs",
+        "sync wizard dialog",
+        "price sync dialog",
+        "square order dialog",
+        "prefill group management dialogs/drawer",
+        "missing models dialog",
+        "vendor filter/association filter, status filters",
+        "bulk actions"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "models.vendors",
+      "path": "/models/vendors",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "models",
+      "title": "Vendors",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/models/$section.tsx",
+      "evidence": "models/section-registry.tsx:31 id 'vendors'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/models",
+      "flows": [
+        "vendors table (icon/name/model count)",
+        "vendor create/edit dialog tabs details|models",
+        "vendor operation dialog",
+        "vendors management dialog",
+        "linked/unlinked filter",
+        "delete vendor"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "models.deployments",
+      "path": "/models/deployments",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "models",
+      "title": "Model deployments",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/models/$section.tsx",
+      "evidence": "models/section-registry.tsx:36 id 'deployments'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/models",
+      "flows": [
+        "deployments table",
+        "create deployment drawer",
+        "extend / rename / update-config dialogs",
+        "upstream conflict dialog",
+        "deployment access guard (deployment-access-guard)",
+        "usage/logs view"
+      ],
+      "notes": "Legacy /console/deployment -> /models/deployments."
+    },
+    {
+      "id": "users",
+      "path": "/users",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "users",
+      "title": "Users",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/users/index.tsx",
+      "evidence": "users/index.tsx:41; beforeLoad role<ADMIN -> /403",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/users",
+      "flows": [
+        "table columns: id/username/status/quota/group/role/invite info/created/last login/actions",
+        "create/edit drawer (username, display name, password, role, quota, group, remark, admin_permissions matrix)",
+        "quota dialog",
+        "delete dialog",
+        "user binding dialog (oauth bindings)",
+        "bulk actions (enable/disable/delete)",
+        "filters: keyword/group/role/status",
+        "pagination"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "redemption-codes",
+      "path": "/redemption-codes",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "redemption-codes",
+      "title": "Redemption codes",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/redemption-codes/index.tsx",
+      "evidence": "redemption-codes/index.tsx:34; beforeLoad role<ADMIN -> /403",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/redemption-codes",
+      "flows": [
+        "table (name/status/quota/created/used by/expires)",
+        "create drawer (name, quota, expiry, count)",
+        "edit/delete dialogs + bulk delete",
+        "export dialog (copy/download codes)",
+        "mobile list",
+        "filters + pagination"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "subscriptions",
+      "path": "/subscriptions",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "subscriptions",
+      "title": "Subscription plans (admin)",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/subscriptions/index.tsx",
+      "evidence": "subscriptions/index.tsx:25; beforeLoad role<ADMIN -> /403",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/subscriptions",
+      "flows": [
+        "plans table",
+        "create/edit drawer (plan form: title, price, total amount, duration, quota, stripe/creem/waffo ids, allow_balance_pay)",
+        "toggle status dialog",
+        "reset subscriptions dialog",
+        "user subscriptions dialog (per-user list)",
+        "purchase dialog (used from wallet for end users)",
+        "delete confirm"
+      ],
+      "notes": "User-facing purchase lives in /wallet subscription plans card; this page is admin-only plan management."
+    },
+    {
+      "id": "system-info",
+      "path": "/system-info",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "system-info",
+      "title": "System info",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-info/index.tsx",
+      "evidence": "system-info/index.tsx:25; beforeLoad role !== SUPER_ADMIN -> /403",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-info",
+      "flows": [
+        "instances panel (nodes, sync state, stale instances)",
+        "node sync indicator + manual sync",
+        "system tasks panel + tasks table + task history",
+        "GET /api/system-info/instances, /api/system-task/history"
+      ],
+      "notes": "Super-admin only; independent of /system-settings/site/system-info (that one edits options)."
+    },
+    {
+      "id": "task-plugins",
+      "path": "/task-plugins",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "task-plugins",
+      "title": "Plugins",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/task-plugins/index.tsx",
+      "evidence": "task-plugins/index.tsx:26; beforeLoad role !== SUPER_ADMIN -> /403",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/task-plugins",
+      "flows": [
+        "tabs: Installed | Marketplace",
+        "plugin cards/table, enable/disable switch, detail sheet",
+        "upload dialog (zip/url import), plugin source diff, changelog panel, readme section",
+        "marketplace: sources menu, sources dialog, install dialog, updates dialog, capabilities",
+        "request plugin editors: config form/rows, dry-run dialog, try panel, sandbox, JS viewer",
+        "toggle-all confirmation dialog (turn off plugin tasks and channels?)"
+      ],
+      "notes": "98 files; plugin OAuth callback route /oauth/plugin/$key/callback renders plugin-login-callback."
+    },
+    {
+      "id": "request-processing",
+      "path": "/request-processing",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "task-plugins",
+      "title": "Request processing",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/request-processing/index.tsx",
+      "evidence": "request-processing/index.tsx:25; beforeLoad role !== SUPER_ADMIN -> /403",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/request-processing",
+      "flows": [
+        "ordered instance list with move up/down (saves whole list)",
+        "instance editor (plugin, name, enabled, scope: global/groups/channels)",
+        "dry-run dialog",
+        "delete confirm",
+        "empty/loading/error states"
+      ],
+      "notes": "Single-file module that reuses task-plugins request-plugin components."
+    },
+    {
+      "id": "authenticated-error",
+      "path": "/errors/$error",
+      "kind": "page",
+      "access": "user",
+      "roleMin": 1,
+      "module": "errors",
+      "title": "Error state (in-app)",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/errors/$error.tsx",
+      "evidence": "errors/$error.tsx:32 createFileRoute('/_authenticated/errors/\\$error'); map unauthorized|forbidden|not-found|internal-server-error|maintenance-error (lines 42-50)",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/errors",
+      "flows": [
+        "five error variants inside the authenticated shell (Header + Search/ThemeSwitch/ConfigDrawer/ProfileDropdown)",
+        "unknown key -> NotFound"
+      ],
+      "notes": "Separate from the public /401 /403 /404 /500 /503 routes; both sets exist."
+    },
+    {
+      "id": "plugin-oauth-callback",
+      "path": "/oauth/plugin/$key/callback",
+      "kind": "page",
+      "access": "admin",
+      "roleMin": 10,
+      "module": "channels",
+      "title": "Plugin OAuth callback",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/oauth/plugin/$key/callback.tsx",
+      "evidence": "oauth/plugin/$key/callback.tsx:23 createFileRoute('/_authenticated/oauth/plugin/\\$key/callback')",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/channels",
+      "flows": [
+        "PluginLoginCallback for pluginKey",
+        "completes /api/channel/:id/plugin_login flow",
+        "success/error state, back to channels"
+      ],
+      "notes": "Only reachable during a channel plugin login; hidden from menus."
+    },
+    {
+      "id": "settings.site.system-info",
+      "path": "/system-settings/site/system-info",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "site",
+      "title": "System Information",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/site/section-registry.tsx",
+      "evidence": "site/section-registry.tsx:34 id 'system-info'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "SystemName / Logo / Footer / About (markdown)",
+        "HomePageContent JSON editor",
+        "ServerAddress + TaskPublicAddress (copy/test)",
+        "general_setting.docs_link",
+        "legal.user_agreement + legal.privacy_policy",
+        "save with dirty-form guard"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.site.notice",
+      "path": "/system-settings/site/notice",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "site",
+      "title": "System Notice",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/site/section-registry.tsx",
+      "evidence": "site/section-registry.tsx:58 id 'notice'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "notice markdown/HTML editor",
+        "JSON toggle (json-toggle-section)",
+        "preview",
+        "save/reset"
+      ],
+      "notes": "Rendered in overview announcements + /api/notice."
+    },
+    {
+      "id": "settings.site.header-navigation",
+      "path": "/system-settings/site/header-navigation",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "site",
+      "title": "Header navigation",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/site/section-registry.tsx",
+      "evidence": "site/section-registry.tsx:65 id 'header-navigation'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "HeaderNavModules editor: home/console/docs/about booleans",
+        "pricing & rankings each {enabled, requireAuth}",
+        "raw JSON view",
+        "save"
+      ],
+      "notes": "Drives /pricing and /rankings route guards (lib/nav-modules.ts)."
+    },
+    {
+      "id": "settings.site.sidebar-modules",
+      "path": "/system-settings/site/sidebar-modules",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "site",
+      "title": "Sidebar modules",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/site/section-registry.tsx",
+      "evidence": "site/section-registry.tsx:79 id 'sidebar-modules'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "SidebarModulesAdmin editor: chat(playground,chat), console(detail,token,log,audit,midjourney,task), personal(topup,personal,security), admin(channel,models,user,redemption,subscription,setting)",
+        "section enabled + per-module toggles",
+        "raw JSON view"
+      ],
+      "notes": "Hides sidebar entries; per-user override lives in /profile sidebar-modules-card."
+    },
+    {
+      "id": "settings.auth.basic-auth",
+      "path": "/system-settings/auth/basic-auth",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "auth",
+      "title": "Basic Authentication",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/auth/section-registry.tsx",
+      "evidence": "auth/section-registry.tsx:29 id 'basic-auth'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "PasswordLoginEnabled / PasswordRegisterEnabled / RegisterEnabled",
+        "EmailVerificationEnabled",
+        "email domain restriction + whitelist + alias restriction",
+        "ServerAddress",
+        "user agreement / privacy toggles"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.auth.oauth",
+      "path": "/system-settings/auth/oauth",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "auth",
+      "title": "OAuth Integrations",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/auth/section-registry.tsx",
+      "evidence": "auth/section-registry.tsx:46 id 'oauth'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "GitHub (id/secret/enabled)",
+        "Discord",
+        "OIDC (well-known, authorization/token/userinfo endpoints, display name)",
+        "Telegram (bot token/name, oauth)",
+        "LinuxDO (client, minimum trust level)",
+        "WeChat (server address/token, QR image)",
+        "per-provider callback URL display (oauth-callback-url.ts)"
+      ],
+      "notes": "Status exposes these as status.github_oauth/discord_oauth/oidc_enabled/linuxdo_oauth/telegram_oauth/wechat_login."
+    },
+    {
+      "id": "settings.auth.passkey",
+      "path": "/system-settings/auth/passkey",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "auth",
+      "title": "Passkey Authentication",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/auth/section-registry.tsx",
+      "evidence": "auth/section-registry.tsx:83 id 'passkey'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "passkey.enabled",
+        "rp_display_name / rp_id / legacy_rp_ids / origins",
+        "allow_insecure_origin",
+        "user_verification (required|preferred|discouraged)",
+        "attachment_preference"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.auth.bot-protection",
+      "path": "/system-settings/auth/bot-protection",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "auth",
+      "title": "Bot Protection",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/auth/section-registry.tsx",
+      "evidence": "auth/section-registry.tsx:106 id 'bot-protection'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "TurnstileCheckEnabled",
+        "TurnstileSiteKey / TurnstileSecretKey",
+        "where it applies (login/register/reset/checkin)"
+      ],
+      "notes": "Secret input must be masked and never echoed to logs."
+    },
+    {
+      "id": "settings.auth.custom-oauth",
+      "path": "/system-settings/auth/custom-oauth",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "auth",
+      "title": "Custom OAuth",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/auth/section-registry.tsx",
+      "evidence": "auth/section-registry.tsx:119 id 'custom-oauth'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "provider table (name/slug/enabled)",
+        "provider form dialog (client id/secret, endpoints, scopes, icon)",
+        "preset selector",
+        "discovery button (.well-known)",
+        "access policy templates",
+        "delete confirm"
+      ],
+      "notes": "Feeds status.custom_oauth_providers used by /sign-in and /oauth/$provider."
+    },
+    {
+      "id": "settings.billing.quota",
+      "path": "/system-settings/billing/quota",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "billing",
+      "title": "Quota Settings",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/billing/section-registry.tsx",
+      "evidence": "billing/section-registry.tsx:58 id 'quota'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "QuotaPerUnit",
+        "pre-consumed quota",
+        "quota reminder thresholds",
+        "token stat display",
+        "save/reset"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.billing.currency",
+      "path": "/system-settings/billing/currency",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "billing",
+      "title": "Currency & Display",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/billing/section-registry.tsx",
+      "evidence": "billing/section-registry.tsx:83 id 'currency'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "QuotaPerUnit / USDExchangeRate",
+        "DisplayInCurrencyEnabled / DisplayTokenStatEnabled",
+        "quota_display_type (USD/CNY/CUSTOM/TOKENS)",
+        "custom_currency_symbol / custom_currency_exchange_rate"
+      ],
+      "notes": "Maps to status.quota_per_unit/usd_exchange_rate/quota_display_type used across pricing and logs."
+    },
+    {
+      "id": "settings.billing.model-pricing",
+      "path": "/system-settings/billing/model-pricing",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "billing",
+      "title": "Model Pricing",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/billing/section-registry.tsx",
+      "evidence": "billing/section-registry.tsx:106 id 'model-pricing'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "RatioSettingsCard tabs: models | unset-models | tool-prices | upstream-sync",
+        "per-model ratio / billing expression (tiered, task, dynamic)",
+        "visual billing document editor",
+        "upstream ratio sync table + conflict confirm",
+        "price change diff",
+        "pricing issue alerts",
+        "request simulation"
+      ],
+      "notes": "Same card component as group-pricing with different visible tabs."
+    },
+    {
+      "id": "settings.billing.group-pricing",
+      "path": "/system-settings/billing/group-pricing",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "billing",
+      "title": "Group Pricing",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/billing/section-registry.tsx",
+      "evidence": "billing/section-registry.tsx:119 id 'group-pricing'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "RatioSettingsCard tab: groups",
+        "group ratio form + visual editor",
+        "special usable groups editor",
+        "group pricing import/export"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.billing.payment",
+      "path": "/system-settings/billing/payment",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "billing",
+      "title": "Payment Gateway",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/billing/section-registry.tsx",
+      "evidence": "billing/section-registry.tsx:132 id 'payment'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "epay (alipay/wechat) settings",
+        "Stripe keys",
+        "Creem products + product dialog",
+        "Waffo / Waffo Pancake settings + API",
+        "amount options visual editor",
+        "amount discount dialog/editor",
+        "payment method dialog",
+        "min top-up amount"
+      ],
+      "notes": "Secrets are write-only; UI must show 'configured' rather than the value."
+    },
+    {
+      "id": "settings.billing.checkin",
+      "path": "/system-settings/billing/checkin",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "billing",
+      "title": "Check-in Rewards",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/billing/section-registry.tsx",
+      "evidence": "billing/section-registry.tsx:197 id 'checkin'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "checkin enabled",
+        "min/max reward quota",
+        "Turnstile requirement",
+        "reset/limits"
+      ],
+      "notes": "Consumed by /profile checkin card."
+    },
+    {
+      "id": "settings.models.global",
+      "path": "/system-settings/models/global",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "models",
+      "title": "Global Model Configuration",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/models/section-registry.tsx",
+      "evidence": "models/section-registry.tsx:39 id 'global'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "global.pass_through_request_enabled",
+        "global.thinking_model_blacklist JSON",
+        "global.chat_completions_to_responses_policy JSON",
+        "ping_interval_enabled / ping_interval_seconds"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.models.gemini",
+      "path": "/system-settings/models/gemini",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "models",
+      "title": "Gemini",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/models/section-registry.tsx",
+      "evidence": "models/section-registry.tsx:68 id 'gemini'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "gemini.safety_settings JSON",
+        "version_settings",
+        "supported_imagine_models",
+        "thinking adapter + budget percentage",
+        "function_call_thought_signature",
+        "remove_function_response_id"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.models.claude",
+      "path": "/system-settings/models/claude",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "models",
+      "title": "Claude",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/models/section-registry.tsx",
+      "evidence": "models/section-registry.tsx:92 id 'claude'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "claude.model_headers_settings JSON",
+        "default_max_tokens",
+        "thinking adapter + budget percentage"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.models.grok",
+      "path": "/system-settings/models/grok",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "models",
+      "title": "Grok",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/models/section-registry.tsx",
+      "evidence": "models/section-registry.tsx:110 id 'grok'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "grok.violation_deduction_enabled",
+        "grok.violation_deduction_amount"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.models.model-deployment",
+      "path": "/system-settings/models/model-deployment",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "models",
+      "title": "Model Deployment",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/models/section-registry.tsx",
+      "evidence": "models/section-registry.tsx:125 id 'model-deployment'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "model_deployment.ionet.enabled",
+        "model_deployment.ionet.api_key (write-only)"
+      ],
+      "notes": "Distinct from /models/deployments (runtime instances)."
+    },
+    {
+      "id": "settings.request-policies.routing",
+      "path": "/system-settings/request-policies/routing",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "request-policies",
+      "title": "Sessions and retries",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/request-policies/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/request-policies/section-registry.tsx",
+      "evidence": "request-policies/section-registry.tsx:26 id 'routing'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "routing policy form (routing-form.ts)",
+        "retry policy section",
+        "channel affinity rules table + rule editor dialog",
+        "cache stats dialog",
+        "decision record preview",
+        "related policy link"
+      ],
+      "notes": "Includes ChannelAffinitySection from system-settings/general/channel-affinity."
+    },
+    {
+      "id": "settings.request-policies.health",
+      "path": "/system-settings/request-policies/health",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "request-policies",
+      "title": "Channel health",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/request-policies/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/request-policies/section-registry.tsx",
+      "evidence": "request-policies/section-registry.tsx:31 id 'health'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "channel health policy (thresholds, cooldown, disable on failure)",
+        "save/reset"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.security.rate-limit",
+      "path": "/system-settings/security/rate-limit",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "security",
+      "title": "Rate Limiting",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/security/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/security/section-registry.tsx",
+      "evidence": "security/section-registry.tsx:27 id 'rate-limit'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "ModelRequestRateLimitEnabled / Count / SuccessCount / DurationMinutes / Group",
+        "rate limit dialog + visual editor per group"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.security.ssrf",
+      "path": "/system-settings/security/ssrf",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "security",
+      "title": "SSRF Protection",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/security/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/security/section-registry.tsx",
+      "evidence": "security/section-registry.tsx:45 id 'ssrf'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "fetch_setting.enable_ssrf_protection / allow_private_ip",
+        "domain_filter_mode + domain_list",
+        "ip_filter_mode + ip_list",
+        "allowed_ports",
+        "apply_ip_filter_for_domain"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.security.token-limits",
+      "path": "/system-settings/security/token-limits",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "security",
+      "title": "Token Limits",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/security/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/security/section-registry.tsx",
+      "evidence": "security/section-registry.tsx:69 id 'token-limits'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "token_setting.max_user_tokens"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.content.dashboard",
+      "path": "/system-settings/content/dashboard",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "content",
+      "title": "Data Dashboard",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/content/section-registry.tsx",
+      "evidence": "content/section-registry.tsx:42 id 'dashboard'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "which overview panels are enabled (dashboard config)",
+        "panel ordering/visibility defaults"
+      ],
+      "notes": "Controls overview announcements/api info/faq/uptime/performance panels."
+    },
+    {
+      "id": "settings.content.announcements",
+      "path": "/system-settings/content/announcements",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "content",
+      "title": "Announcements",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/content/section-registry.tsx",
+      "evidence": "content/section-registry.tsx:57 id 'announcements'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "announcement list editor (title, content markdown, type, publish time)",
+        "add/edit/delete",
+        "JSON toggle"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.content.api-info",
+      "path": "/system-settings/content/api-info",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "content",
+      "title": "API Addresses",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/content/section-registry.tsx",
+      "evidence": "content/section-registry.tsx:67 id 'api-info'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "api info items (label, url, description)",
+        "add/remove/reorder",
+        "JSON toggle"
+      ],
+      "notes": "Rendered in overview api-info-panel with copy buttons."
+    },
+    {
+      "id": "settings.content.faq",
+      "path": "/system-settings/content/faq",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "content",
+      "title": "FAQ",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/content/section-registry.tsx",
+      "evidence": "content/section-registry.tsx:77 id 'faq'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "faq entries (question/answer markdown)",
+        "add/edit/delete/reorder",
+        "JSON toggle"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.content.uptime-kuma",
+      "path": "/system-settings/content/uptime-kuma",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "content",
+      "title": "Uptime Kuma",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/content/section-registry.tsx",
+      "evidence": "content/section-registry.tsx:87 id 'uptime-kuma'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "uptime kuma base URL / status page / embedded iframe settings"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.content.chat",
+      "path": "/system-settings/content/chat",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "content",
+      "title": "Chat Presets",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/content/section-registry.tsx",
+      "evidence": "content/section-registry.tsx:97 id 'chat'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "chat preset list (name, type web|external, url template)",
+        "chat dialog + visual editor",
+        "preview, ordering",
+        "API key placeholder {{API_KEY}}"
+      ],
+      "notes": "Feeds status.Chats -> /chat/$chatId and /chat2link."
+    },
+    {
+      "id": "settings.content.drawing",
+      "path": "/system-settings/content/drawing",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "content",
+      "title": "Drawing",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/content/section-registry.tsx",
+      "evidence": "content/section-registry.tsx:104 id 'drawing'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "drawing/Midjourney settings (enabled, proxies, modes)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.operations.behavior",
+      "path": "/system-settings/operations/behavior",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "operations",
+      "title": "System Behavior",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/operations/section-registry.tsx",
+      "evidence": "operations/section-registry.tsx:31 id 'behavior'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "general system behavior options (e.g. self-use, demo mode, auto-disable)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.operations.alerts",
+      "path": "/system-settings/operations/alerts",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "operations",
+      "title": "Model performance metrics",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/operations/section-registry.tsx",
+      "evidence": "operations/section-registry.tsx:44 id 'alerts'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "perf_metrics_setting.enabled / flush_interval / bucket_time / retention_days"
+      ],
+      "notes": "Feeds pricing perf badges and dashboard performance panels."
+    },
+    {
+      "id": "settings.operations.email",
+      "path": "/system-settings/operations/email",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "operations",
+      "title": "Email & Notifications",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/operations/section-registry.tsx",
+      "evidence": "operations/section-registry.tsx:62 id 'email'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "SMTP host/port/user/password/from",
+        "TLS/SSL",
+        "test email action",
+        "notification toggles"
+      ],
+      "notes": "email-settings-schema.ts validates; password write-only."
+    },
+    {
+      "id": "settings.operations.worker",
+      "path": "/system-settings/operations/worker",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "operations",
+      "title": "Worker Proxy",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/operations/section-registry.tsx",
+      "evidence": "operations/section-registry.tsx:87 id 'worker'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "worker settings (proxy url, enabled, allowed hosts)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.operations.logs",
+      "path": "/system-settings/operations/logs",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "operations",
+      "title": "Log Maintenance",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/operations/section-registry.tsx",
+      "evidence": "operations/section-registry.tsx:101 id 'logs'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "log retention / cleanup thresholds",
+        "history log cleanup action",
+        "server log files viewer/clear"
+      ],
+      "notes": "Server log files panel reads /api/... log endpoints; destructive actions need confirm."
+    },
+    {
+      "id": "settings.operations.performance",
+      "path": "/system-settings/operations/performance",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "operations",
+      "title": "Performance",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/operations/section-registry.tsx",
+      "evidence": "operations/section-registry.tsx:118 id 'performance'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "performance_setting.disk_cache_enabled / threshold_mb / max_size_mb / path",
+        "other perf toggles"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "settings.operations.update-checker",
+      "path": "/system-settings/operations/update-checker",
+      "kind": "page",
+      "access": "super_admin",
+      "roleMin": 100,
+      "module": "system-settings",
+      "group": "operations",
+      "title": "System maintenance",
+      "source": "new-api-v1.0.0-rc.52/web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "new-api-v1.0.0-rc.52/web/src/features/system-settings/operations/section-registry.tsx",
+      "evidence": "operations/section-registry.tsx:144 id 'update-checker'",
+      "feature": "new-api-v1.0.0-rc.52/web/src/features/system-settings",
+      "flows": [
+        "update checker settings + version channel",
+        "SystemUpdateAction (check/apply)",
+        "changelog dialog"
+      ],
+      "notes": "Also surfaced as a global header action (features/system-update)."
+    }
+  ]
+}

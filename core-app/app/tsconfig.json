@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "typeRoots": ["./node_modules/@types", "/root/kbq-build/node_modules/@types"],
+    "types": ["react", "react-dom"],
+    "paths": {
+      "react": ["/root/kbq-build/node_modules/@types/react"],
+      "react/jsx-runtime": ["/root/kbq-build/node_modules/@types/react/jsx-runtime"],
+      "react-dom": ["/root/kbq-build/node_modules/@types/react-dom"],
+      "react-dom/client": ["/root/kbq-build/node_modules/@types/react-dom/client"],
+      "react-router": ["/root/kbq-build/node_modules/react-router"]
+    }
+  },
+  "include": ["src"]
+}

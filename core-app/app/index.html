@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>空悲切 · KBQ API</title>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Anti-flash: apply persisted/system theme before first paint.
+      (function () {
+        try {
+          var pref = localStorage.getItem('kbq.theme') || 'system'
+          var dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        } catch (e) { document.documentElement.dataset.theme = 'light' }
+      })()
+    </script>
+    <!--CSS-->
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>此应用需要启用 JavaScript。</noscript>
+    <!--JS-->
+  </body>
+</html>

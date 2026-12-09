@@ -1,0 +1,78 @@
+/* KBQ design tokens — restrained, platform-console feel.
+   Light: white base, cool-gray layers, near-black text.
+   Dark: near-black base, dark-gray layers, light text.
+   One accent (blue) reserved for primary actions, focus and links. */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 28px; --fs-3xl: 40px;
+  --lh: 1.6;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px;
+  --sidebar-w: 232px; --header-h: 56px; --content-max: 1200px;
+  --dur: 140ms;
+}
+
+/* Aliases for parallel modules (spec/PARALLEL-CONTRACT.md §2 names) */
+:root, [data-theme] {
+  --bg-page: var(--bg);
+  --bg-surface: var(--bg);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-3);
+  --success: var(--ok);
+  --warning: var(--warn);
+}
+
+:root, [data-theme="light"] {
+  --bg: #ffffff;
+  --bg-subtle: #f7f8fa;
+  --bg-muted: #f0f2f5;
+  --bg-hover: #f2f3f5;
+  --bg-active: #e9ecf1;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111418;
+  --text-2: #4b5563;
+  --text-3: #6b7280;   /* 4.8:1 on white */
+  --accent: #2659d9;   /* 6.0:1 on white */
+  --accent-hover: #1e4bbd;
+  --accent-soft: #eef3fe;
+  --accent-text: #ffffff;
+  --ok: #157347; --ok-soft: #e9f6ef;
+  --warn: #9a5b00; --warn-soft: #fdf4e3;
+  --danger: #c4302b; --danger-soft: #fdecec; --danger-text: #ffffff;  /* 5.3:1 */
+  --warn-text: #ffffff;  /* on #9a5b00: 5.5:1 */
+  --info: #2659d9; --info-soft: #eef3fe;
+  --code-bg: #f6f7f9;
+  --shadow-pop: 0 8px 28px rgba(17, 20, 24, .12), 0 1px 3px rgba(17, 20, 24, .06);
+  --scrim: rgba(17, 20, 24, .36);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0c0e;
+  --bg-subtle: #121316;
+  --bg-muted: #17191c;
+  --bg-hover: #1b1d21;
+  --bg-active: #23262b;
+  --border: #25282d;
+  --border-strong: #353941;
+  --text: #ececee;
+  --text-2: #b4b8bf;
+  --text-3: #8d929b;   /* 6.0:1 on #0b0c0e */
+  --accent: #6f9bff;
+  --accent-hover: #8cb0ff;
+  --accent-soft: #16213a;
+  --accent-text: #0b0c0e;
+  --ok: #4cc38a; --ok-soft: #10241a;
+  --warn: #e2a33d; --warn-soft: #2a1f0d;
+  --danger: #ff6b63; --danger-soft: #2e1414; --danger-text: #0b0c0e;  /* 7.0:1 */
+  --warn-text: #0b0c0e;  /* on #e2a33d: 8.9:1 */
+  --info: #6f9bff; --info-soft: #16213a;
+  --code-bg: #131417;
+  --shadow-pop: 0 10px 32px rgba(0, 0, 0, .55), 0 0 0 1px var(--border);
+  --scrim: rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}

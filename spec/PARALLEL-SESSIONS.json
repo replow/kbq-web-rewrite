@@ -1,0 +1,26 @@
+{
+  "core_session": "14A1AA43-AB9A-42A0-B48D-CE0FBBE85D95",
+  "workers": [
+    {
+      "tag": "kbq-opus-user",
+      "rc": 0,
+      "session_id": "7B03BFA6-D6FF-4734-B4C5-31E557BB38D4",
+      "model_name": "Claude Opus 5 5",
+      "status": "Running"
+    },
+    {
+      "tag": "kbq-opus-admin",
+      "rc": 0,
+      "session_id": "5EAB1DFD-C536-4F93-9F93-35A977C1EE4F",
+      "model_name": "Claude Opus 5 5",
+      "status": "Running"
+    },
+    {
+      "tag": "kbq-opus-settings",
+      "rc": 0,
+      "session_id": "2C79D287-CA96-4C2A-BDE1-C22B801DDC4A",
+      "model_name": "Claude Opus 5 5",
+      "status": "Running"
+    }
+  ]
+}

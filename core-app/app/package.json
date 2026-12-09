@@ -1,0 +1,32 @@
+{
+  "name": "kbq-console",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "空悲切 / KBQ API — new-api rc.52 兼容前端，从零重写（React + TypeScript + esbuild）",
+  "scripts": {
+    "dev": "node scripts/build.mjs --serve",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "preview": "node scripts/preview.mjs",
+    "test": "node ../tests/run-all.mjs",
+    "check": "npm run typecheck && npm run build && npm run test"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "katex": "^0.16.47",
+    "marked": "^16.4.2",
+    "qrcode-generator": "^1.5.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^7.9.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.9.0"
+  }
+}

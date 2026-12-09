@@ -1,0 +1,17 @@
+/* Rich content rendered by lib/markdown.tsx (admin Markdown / sanitized HTML). */
+.md-body { overflow-wrap: anywhere; min-width: 0; }
+.md-body > :first-child { margin-top: 0; }
+.md-body > :last-child { margin-bottom: 0; }
+.md-body h4, .md-body h5, .md-body h6 { font-size: var(--fs-md); margin: 16px 0 6px; }
+.md-body a { text-decoration: underline; text-underline-offset: 2px; }
+.md-body ul, .md-body ol { padding-left: 1.4em; }
+.md-body li + li { margin-top: 4px; }
+.md-body blockquote { margin: 0 0 14px; padding: 4px 0 4px 14px; border-left: 2px solid var(--border); color: var(--text-2); }
+.md-body pre { margin: 0 0 14px; padding: 12px 14px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--r-md, 6px); overflow-x: auto; font-size: var(--fs-sm); line-height: 1.55; }
+.md-body pre code { background: none; padding: 0; }
+.md-body hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+.md-body img { max-width: 100%; height: auto; border-radius: 4px; }
+.md-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 14px; font-size: var(--fs-sm); }
+.md-body th, .md-body td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+.md-body th { background: var(--bg-subtle); font-weight: 600; }
+.md-body.card { max-width: none; }

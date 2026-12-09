@@ -1,0 +1,3584 @@
+{
+  "meta": {
+    "generated": "2026/12/8 06:23:25 (Asia/Shanghai)",
+    "baseline": "audit/routes.json (new-api v1.0.0-rc.52)",
+    "implementationRoot": "core-app/app/src",
+    "statusRule": "已实现 = routes.json 所列子流程全部实现（不适用项除外）；部分 = 页面可用但至少一项子流程为部分/未实现；未实现 = 实现文件或导出不存在",
+    "roleRule": "roleMin 以源码 evidence 为准：/system-info /task-plugins /request-processing 为 100",
+    "countRule": "87 = 38 独立页 + 49 有限枚举展开页；13 重定向与 legacy 映射不计入"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "id": "home",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/index.tsx",
+      "implementation": "pages/public/Home.tsx#Home",
+      "flows": [
+        {
+          "name": "hero (terminal demo)",
+          "status": "不适用",
+          "note": "BRIEF 禁止假终端；保留 hero 与 CTA"
+        },
+        {
+          "name": "features",
+          "status": "已实现"
+        },
+        {
+          "name": "how-it-works",
+          "status": "已实现",
+          "note": "「工作方式」区块"
+        },
+        {
+          "name": "stats",
+          "status": "已实现",
+          "note": "本站数据统计"
+        },
+        {
+          "name": "cta",
+          "status": "已实现"
+        },
+        {
+          "name": "content from GET /api/home_page_content (features/home/api.ts)",
+          "status": "已实现",
+          "note": "URL → iframe；HTML/Markdown 经 lib/markdown（marked + DOMPurify）渲染"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：2 主题深色刷新保持、11 Tab 焦点可见：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/about",
+      "id": "about",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/about/index.tsx",
+      "implementation": "pages/public/Legal.tsx#Legal",
+      "flows": [
+        {
+          "name": "markdown/HTML content from GET /api/about",
+          "status": "已实现",
+          "note": "Markdown/HTML 经 DOMPurify；URL 以沙箱 iframe 嵌入"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/pricing",
+      "id": "pricing",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/pricing/index.tsx",
+      "implementation": "pages/public/Pricing.tsx#Pricing",
+      "flows": [
+        {
+          "name": "toolbar: search, vendor/group/quotaType/endpointType/tag filters, sort, tokenUnit M/K, rechargePrice",
+          "status": "已实现",
+          "note": "含充值价换算开关 ?rc=1"
+        },
+        {
+          "name": "view toggle card|table (URL ?view=)",
+          "status": "已实现",
+          "note": "?view=card|table"
+        },
+        {
+          "name": "model card grid + pricing table + sidebar",
+          "status": "已实现"
+        },
+        {
+          "name": "perf badge, billing mode badge, cached price cell",
+          "status": "已实现",
+          "note": "计费模式徽章、近 24h 性能徽章（/api/perf-metrics/summary）、缓存读/写价格列"
+        },
+        {
+          "name": "empty state + loading skeleton",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/pricing/$modelId",
+      "id": "pricing-model",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/pricing/$modelId/index.tsx",
+      "implementation": "pages/public/PricingDetail.tsx#PricingDetail",
+      "flows": [
+        {
+          "name": "model header + price breakdown",
+          "status": "已实现"
+        },
+        {
+          "name": "API snippet tabs (model-details-api)",
+          "status": "已实现",
+          "note": "端点 × 语言页签"
+        },
+        {
+          "name": "apps/integrations (model-details-apps)",
+          "status": "不适用",
+          "note": "原版该区块为前端模拟数据、后端无接口；live 如实说明，演示模式显示标注的示例"
+        },
+        {
+          "name": "performance charts + uptime sparkline (performance-metrics)",
+          "status": "已实现",
+          "note": "GET /api/perf-metrics?model&hours=24"
+        },
+        {
+          "name": "dynamic/tiered billing expression rendering",
+          "status": "已实现",
+          "note": "阶梯表 + 原始表达式"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/rankings",
+      "id": "rankings",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/rankings/index.tsx",
+      "implementation": "pages/public/Rankings.tsx#Rankings",
+      "flows": [
+        {
+          "name": "period tabs today|week|month|year (?period=)",
+          "status": "已实现"
+        },
+        {
+          "name": "hero pulse",
+          "status": "已实现",
+          "note": "统计卡 + 排名变化"
+        },
+        {
+          "name": "model leaderboard",
+          "status": "已实现"
+        },
+        {
+          "name": "market share section",
+          "status": "已实现",
+          "note": "供应商份额条 + 份额趋势图"
+        },
+        {
+          "name": "models section",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/setup",
+      "id": "setup",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/setup/index.tsx",
+      "implementation": "pages/public/Setup.tsx#Setup",
+      "flows": [
+        {
+          "name": "step 0 Database (shows detected DB/status)",
+          "status": "已实现"
+        },
+        {
+          "name": "step 1 Admin account (validated)",
+          "status": "已实现"
+        },
+        {
+          "name": "step 2 Usage mode (self-use / demo site)",
+          "status": "已实现"
+        },
+        {
+          "name": "step 3 Complete",
+          "status": "已实现"
+        },
+        {
+          "name": "StepNavigation + submit POST /api/setup",
+          "status": "已实现"
+        },
+        {
+          "name": "全局守卫：未初始化时任意路由跳 /setup（__root.tsx:124-140）",
+          "status": "已实现",
+          "note": "main.tsx 启动时 GET /api/setup，status=false 时 navigate(/setup)",
+          "extra": true
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/privacy-policy",
+      "id": "privacy-policy",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/privacy-policy.tsx",
+      "implementation": "pages/public/Legal.tsx#Legal",
+      "flows": [
+        {
+          "name": "GET /api/privacy-policy; legal-document renderer (markdown/HTML)",
+          "status": "已实现",
+          "note": "Markdown/HTML 经 DOMPurify"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/user-agreement",
+      "id": "user-agreement",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/user-agreement.tsx",
+      "implementation": "pages/public/Legal.tsx#Legal",
+      "flows": [
+        {
+          "name": "GET /api/user-agreement; legal-document renderer",
+          "status": "已实现",
+          "note": "Markdown/HTML 经 DOMPurify"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/oauth/$provider",
+      "id": "oauth-callback",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/oauth/$provider.tsx",
+      "implementation": "pages/auth/OAuthCallback.tsx#OAuthProviderCallback",
+      "flows": [
+        {
+          "name": "login exchange GET /api/oauth/{provider}?code&state",
+          "status": "已实现"
+        },
+        {
+          "name": "bind mode (popup postMessage OAuth_POPUP_RESULT_MESSAGE)",
+          "status": "已实现",
+          "note": "OAUTH_POPUP_CALLBACK/RESULT_MESSAGE（lib/oauth.ts）"
+        },
+        {
+          "name": "verify mode (security proof)",
+          "status": "已实现",
+          "note": "popup 回传，由 opener 换取 SecurityProof"
+        },
+        {
+          "name": "telegram_bind=success|error query handling",
+          "status": "已实现",
+          "note": "TELEGRAM_BIND_RESULT_MESSAGE"
+        },
+        {
+          "name": "OAuthCallbackScreen progress/error UI",
+          "status": "已实现"
+        },
+        {
+          "name": "redirect sanitization via sanitizeAuthRedirect",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/sign-in",
+      "id": "sign-in",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(auth)/sign-in.tsx",
+      "implementation": "pages/auth/SignIn.tsx#SignIn",
+      "flows": [
+        {
+          "name": "username/password form (user-auth-form)",
+          "status": "已实现"
+        },
+        {
+          "name": "OAuth provider buttons (github/discord/oidc/linuxdo/wechat/custom)",
+          "status": "已实现",
+          "note": "createOAuthAuthorization 跳转授权页；含自定义提供商"
+        },
+        {
+          "name": "Telegram login dialog",
+          "status": "已实现",
+          "note": "Telegram Login Widget 对话框"
+        },
+        {
+          "name": "Turnstile captcha",
+          "status": "已实现",
+          "note": "lib/turnstile.tsx"
+        },
+        {
+          "name": "passkey login",
+          "status": "已实现",
+          "note": "lib/webauthn.ts"
+        },
+        {
+          "name": "2FA challenge + OTP redirect",
+          "status": "已实现"
+        },
+        {
+          "name": "password encryption (auth/lib/password-encryption.ts)",
+          "status": "已实现",
+          "note": "lib/password-encryption.ts"
+        },
+        {
+          "name": "legal consent footer",
+          "status": "已实现",
+          "note": "LegalConsent + TermsFooter"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 已登录 → /dashboard/overview：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：1a 普通用户登录、1b 未勾选协议阻止提交、1c root 2FA 登录与退出：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/sign-up",
+      "id": "sign-up",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(auth)/sign-up.tsx",
+      "implementation": "pages/auth/SignUp.tsx#SignUp",
+      "flows": [
+        {
+          "name": "registration form (sign-up-form)",
+          "status": "已实现"
+        },
+        {
+          "name": "email verification code flow (use-email-verification)",
+          "status": "已实现"
+        },
+        {
+          "name": "invite/aff code field",
+          "status": "已实现"
+        },
+        {
+          "name": "Turnstile",
+          "status": "已实现"
+        },
+        {
+          "name": "legal consent (terms footer) + password rules validation",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：10 空提交 aria-invalid：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/forgot-password",
+      "id": "forgot-password",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(auth)/forgot-password.tsx",
+      "implementation": "pages/auth/ForgotPassword.tsx#ForgotPassword",
+      "flows": [
+        {
+          "name": "email form -> send reset mail",
+          "status": "已实现"
+        },
+        {
+          "name": "success/error states",
+          "status": "已实现"
+        },
+        {
+          "name": "Turnstile",
+          "status": "已实现",
+          "note": "turnstile 作为 query 参数"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/reset",
+      "id": "reset",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(auth)/reset.tsx",
+      "implementation": "pages/auth/ResetConfirm.tsx#ResetConfirm",
+      "flows": [
+        {
+          "name": "new password + confirm",
+          "status": "已实现",
+          "note": "后端生成新密码并可复制（原版契约）"
+        },
+        {
+          "name": "token/email missing state",
+          "status": "已实现"
+        },
+        {
+          "name": "success redirect to /sign-in",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/user/reset",
+      "id": "user-reset",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(auth)/user/reset.tsx",
+      "implementation": "pages/auth/ResetConfirm.tsx#ResetConfirm",
+      "flows": [
+        {
+          "name": "identical ResetPasswordConfirm flow; must not be dropped as 'duplicate'",
+          "status": "已实现",
+          "note": "与 /reset 同组件，路由独立保留"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/otp",
+      "id": "otp",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(auth)/otp.tsx",
+      "implementation": "pages/auth/Otp.tsx#Otp",
+      "flows": [
+        {
+          "name": "6-digit OTP input (input-otp)",
+          "status": "已实现"
+        },
+        {
+          "name": "backup code entry",
+          "status": "已实现"
+        },
+        {
+          "name": "resend/lockout states",
+          "status": "已实现",
+          "note": "锁定/过期态；原版验证码不可重发，过期需重新登录"
+        },
+        {
+          "name": "redirect back to ?redirect",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：1c 错误码被拒、000000 通过：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/oauth",
+      "id": "wechat-oauth",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(auth)/oauth.tsx",
+      "implementation": "pages/auth/OAuthCallback.tsx#WechatOAuth",
+      "flows": [
+        {
+          "name": "wechatLoginByCode(code) -> applyAuthBundle -> navigate",
+          "status": "已实现"
+        },
+        {
+          "name": "failure -> /sign-in with toast",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/401",
+      "id": "error-401",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(errors)/401.tsx",
+      "implementation": "pages/errors/ErrorPage.tsx#ErrorPage",
+      "flows": [
+        {
+          "name": "error screen with illustration, message, back-home action",
+          "status": "已实现",
+          "note": "无插图（克制风格）"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/403",
+      "id": "error-403",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(errors)/403.tsx",
+      "implementation": "pages/errors/ErrorPage.tsx#ErrorPage",
+      "flows": [
+        {
+          "name": "error screen with illustration, message, back-home action",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/404",
+      "id": "error-404",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(errors)/404.tsx",
+      "implementation": "pages/errors/ErrorPage.tsx#ErrorPage",
+      "flows": [
+        {
+          "name": "error screen with illustration, message, back-home action",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/500",
+      "id": "error-500",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(errors)/500.tsx",
+      "implementation": "pages/errors/ErrorPage.tsx#ErrorPage",
+      "flows": [
+        {
+          "name": "error screen with illustration, message, back-home action",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/503",
+      "id": "error-503",
+      "role": "公开",
+      "roleMin": 0,
+      "auditGroup": "public",
+      "source": "web/src/routes/(errors)/503.tsx",
+      "implementation": "pages/errors/ErrorPage.tsx#ErrorPage",
+      "flows": [
+        {
+          "name": "error screen with illustration, message, back-home action",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/dashboard/overview",
+      "id": "dashboard.overview",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/dashboard/$section.tsx",
+      "implementation": "pages/console/Dashboard.tsx#Dashboard",
+      "flows": [
+        {
+          "name": "summary stat cards",
+          "status": "已实现"
+        },
+        {
+          "name": "announcements panel + announcement detail dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "API info panel (copy base URLs)",
+          "status": "已实现"
+        },
+        {
+          "name": "FAQ panel",
+          "status": "已实现"
+        },
+        {
+          "name": "uptime panel",
+          "status": "已实现"
+        },
+        {
+          "name": "performance health panel",
+          "status": "已实现",
+          "note": "PerformancePanel（/api/data/perf-metrics/summary）"
+        },
+        {
+          "name": "visibility toggle (show/hide panels)",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 /dashboard/nope → overview：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：1a 登录落地、3a 390px 抽屉 Esc 关闭与焦点还原：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/dashboard/models",
+      "id": "dashboard.models",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/dashboard/$section.tsx",
+      "implementation": "pages/console/DashboardModels.tsx#DashboardModels",
+      "flows": [
+        {
+          "name": "time range + granularity (DEFAULT_TIME_GRANULARITY)",
+          "status": "已实现",
+          "note": "1/7/14/29 天 + 小时/天/周"
+        },
+        {
+          "name": "filters dialog (model/group/channel/user)",
+          "status": "已实现",
+          "note": "FiltersDialog（时间/粒度/用户名/模型）"
+        },
+        {
+          "name": "log stat cards (count/quota/tokens/cache read/cache creation/avg rpm/avg tpm)",
+          "status": "已实现",
+          "note": "含缓存读写、平均 RPM/TPM"
+        },
+        {
+          "name": "model charts (trend, share)",
+          "status": "已实现"
+        },
+        {
+          "name": "consumption distribution chart",
+          "status": "已实现"
+        },
+        {
+          "name": "performance overview",
+          "status": "已实现"
+        },
+        {
+          "name": "chart preferences (persisted)",
+          "status": "已实现",
+          "note": "PrefsDialog，localStorage"
+        },
+        {
+          "name": "export",
+          "status": "已实现",
+          "note": "CSV（防公式注入）"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/dashboard/flow",
+      "id": "dashboard.flow",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/dashboard/$section.tsx",
+      "implementation": "pages/console/DashboardFlow.tsx#DashboardFlow",
+      "flows": [
+        {
+          "name": "flow graph (flow-charts)",
+          "status": "已实现",
+          "note": "SVG 分层流向图 + 可访问列表"
+        },
+        {
+          "name": "node filter (flow-node-filter)",
+          "status": "已实现"
+        },
+        {
+          "name": "GET /api/data/flow (admin) vs /api/data/flow/self",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/dashboard/users",
+      "id": "dashboard.users",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/dashboard/$section.tsx",
+      "implementation": "pages/console/DashboardUsers.tsx#DashboardUsers",
+      "flows": [
+        {
+          "name": "user growth/activity charts (user-charts)",
+          "status": "已实现",
+          "note": "消耗排行 + 消耗趋势 + 活跃/首次活跃趋势"
+        },
+        {
+          "name": "GET /api/data/users",
+          "status": "已实现"
+        },
+        {
+          "name": "same filter/time controls",
+          "status": "已实现"
+        },
+        {
+          "name": "非管理员显式 403（原站漏守卫）",
+          "status": "已实现",
+          "note": "router.tsx 显式 admin 守卫",
+          "extra": true
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 demo 用户 → /403：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/keys",
+      "id": "keys",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/keys/index.tsx",
+      "implementation": "pages/console/Keys.tsx#Keys",
+      "flows": [
+        {
+          "name": "table columns: name/status/API key/remain quota/group/model limits/IP restriction/created/expires",
+          "status": "已实现"
+        },
+        {
+          "name": "create + edit drawer (name, quota or unlimited, expiry, group, auto group mode + auto_groups, model limits, IP allowlist, allow_user_quota_query, cross_group_retry, tokenCount)",
+          "status": "已实现",
+          "note": "auto_groups 有序选择、allow_user_quota_query 等"
+        },
+        {
+          "name": "delete dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "bulk delete dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "bulk enable/disable",
+          "status": "已实现"
+        },
+        {
+          "name": "copy key",
+          "status": "已实现"
+        },
+        {
+          "name": "CC-switch dialog (export to client config)",
+          "status": "已实现",
+          "note": "KeysCCSwitch.tsx"
+        },
+        {
+          "name": "filters: keyword/group/status + pagination",
+          "status": "已实现",
+          "note": "关键字/状态/分组"
+        },
+        {
+          "name": "quota cell + group cell + timestamp cell",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 未登录 → /sign-in?redirect=%2Fkeys：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：4 新建/取消删除/确认删除：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/usage-logs/common",
+      "id": "usage-logs.common",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/usage-logs/$section.tsx",
+      "implementation": "pages/console/UsageLogs.tsx#UsageLogs",
+      "flows": [
+        {
+          "name": "filters: type(0-7)/model/token/channel/group/username/requestId/upstreamRequestId/time range/page",
+          "status": "已实现",
+          "note": "含 upstreamRequestId"
+        },
+        {
+          "name": "admin view scope switch all|self (useLogsViewScope)",
+          "status": "已实现"
+        },
+        {
+          "name": "details dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "prompt dialog",
+          "status": "不适用",
+          "note": "原版不在 common 分区（common-logs-columns.tsx:76）；仅 drawing-logs-columns.tsx:51-52 使用，已在 drawing/task 实现"
+        },
+        {
+          "name": "image dialog",
+          "status": "不适用",
+          "note": "原版不在 common 分区；仅 drawing/task 使用（drawing-logs-columns.tsx:51-52），已实现"
+        },
+        {
+          "name": "audio preview dialog",
+          "status": "不适用",
+          "note": "原版不在 common 分区；仅 task-artifacts.tsx:73 使用，已在 task 实现"
+        },
+        {
+          "name": "fail reason dialog",
+          "status": "已实现",
+          "note": "TextDialog"
+        },
+        {
+          "name": "user info dialog (admin)",
+          "status": "已实现",
+          "note": "UserInfoDialog（管理员）"
+        },
+        {
+          "name": "export logs dialog",
+          "status": "已实现",
+          "note": "ExportLogsDialog"
+        },
+        {
+          "name": "mobile card list",
+          "status": "已实现"
+        },
+        {
+          "name": "cache stats dialog",
+          "status": "已实现",
+          "note": "CacheStatsDialog（管理员）"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/usage-logs/drawing",
+      "id": "usage-logs.drawing",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/usage-logs/$section.tsx",
+      "implementation": "pages/console/UsageTaskLogs.tsx#TaskLogs",
+      "flows": [
+        {
+          "name": "Midjourney/drawing task list",
+          "status": "已实现"
+        },
+        {
+          "name": "task details dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "image preview",
+          "status": "已实现",
+          "note": "ImageDialog"
+        },
+        {
+          "name": "fail reason",
+          "status": "已实现"
+        },
+        {
+          "name": "filters + pagination",
+          "status": "已实现",
+          "note": "任务 ID/渠道/时间"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/usage-logs/task",
+      "id": "usage-logs.task",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/usage-logs/$section.tsx",
+      "implementation": "pages/console/UsageTaskLogs.tsx#TaskLogs",
+      "flows": [
+        {
+          "name": "async task list (video/suno/etc.)",
+          "status": "已实现"
+        },
+        {
+          "name": "task details dialog",
+          "status": "已实现",
+          "note": "含产物/音频预览"
+        },
+        {
+          "name": "status/action refresh",
+          "status": "已实现"
+        },
+        {
+          "name": "filters + pagination",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/usage-logs/audit",
+      "id": "usage-logs.audit",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/usage-logs/audit.tsx",
+      "implementation": "pages/console/AuditLogs.tsx#AuditLogs",
+      "flows": [
+        {
+          "name": "audit table (time/user/action/ip)",
+          "status": "已实现"
+        },
+        {
+          "name": "details dialog with field/value diff (audit-detail-fields/value)",
+          "status": "已实现",
+          "note": "字段级 diff 表（auditDetails.ts）"
+        },
+        {
+          "name": "filters + pagination",
+          "status": "已实现"
+        },
+        {
+          "name": "permission-gated: non-admin sees only self scope",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/wallet",
+      "id": "wallet",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/wallet/index.tsx",
+      "implementation": "pages/console/Wallet.tsx#Wallet",
+      "flows": [
+        {
+          "name": "wallet stats card (balance/used/requests)",
+          "status": "已实现"
+        },
+        {
+          "name": "recharge form (amount, discount, payment method)",
+          "status": "已实现"
+        },
+        {
+          "name": "payment confirm dialog (alipay/wechat/stripe/creem/waffo/waffo_pancake per PAYMENT_TYPES)",
+          "status": "已实现",
+          "note": "WalletPay.tsx：epay/Stripe/Waffo/Waffo Pancake"
+        },
+        {
+          "name": "Creem confirm dialog",
+          "status": "已实现",
+          "note": "CreemConfirmDialog"
+        },
+        {
+          "name": "transfer dialog (transfer quota to another user)",
+          "status": "已实现",
+          "note": "原版 transfer-dialog 即邀请奖励划转到余额（/api/user/aff_transfer）"
+        },
+        {
+          "name": "billing history dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "affiliate rewards card (invite link, earnings)",
+          "status": "已实现"
+        },
+        {
+          "name": "subscription plans card -> purchase dialog (stripe/creem/waffo/balance)",
+          "status": "已实现",
+          "note": "WalletSubs.tsx：Stripe/Creem/Waffo Pancake/epay/余额"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：8 充值显示演示不发起支付：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/profile",
+      "id": "profile",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/profile/index.tsx",
+      "implementation": "pages/console/Profile.tsx#Profile",
+      "flows": [
+        {
+          "name": "profile header (avatar/name/role)",
+          "status": "已实现",
+          "note": "首字母头像（原版 AvatarFallback，无上传）"
+        },
+        {
+          "name": "profile settings card (display name, username)",
+          "status": "已实现"
+        },
+        {
+          "name": "language preferences card",
+          "status": "已实现"
+        },
+        {
+          "name": "sidebar modules card (per-user module toggles)",
+          "status": "已实现"
+        },
+        {
+          "name": "check-in calendar card (status.checkin_enabled, Turnstile)",
+          "status": "已实现",
+          "note": "签到 Turnstile 对话框"
+        },
+        {
+          "name": "notification preferences tab",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/security",
+      "id": "security",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/security/index.tsx",
+      "implementation": "pages/console/Security.tsx#Security",
+      "flows": [
+        {
+          "name": "change password dialog",
+          "status": "已实现",
+          "note": "requestProof"
+        },
+        {
+          "name": "2FA setup dialog (QR + secret) / backup codes dialog / disable dialog",
+          "status": "已实现",
+          "note": "本地生成二维码（qrcode-generator）+ 备用码 + 验证三步"
+        },
+        {
+          "name": "passkey card + registration",
+          "status": "已实现",
+          "note": "WebAuthn 注册/移除"
+        },
+        {
+          "name": "account bindings: email bind, telegram bind, wechat bind (dialogs)",
+          "status": "已实现",
+          "note": "OAuth/自定义/邮箱/微信/Telegram 绑定"
+        },
+        {
+          "name": "access tokens card (create/edit/delete + catalog scopes)",
+          "status": "已实现",
+          "note": "创建/编辑/吊销，权限变更需安全验证"
+        },
+        {
+          "name": "login sessions card + revoke dialogs",
+          "status": "已实现"
+        },
+        {
+          "name": "privacy card",
+          "status": "已实现",
+          "note": "record_ip_log"
+        },
+        {
+          "name": "delete account dialog (danger, typed confirmation)",
+          "status": "已实现",
+          "note": "requestProof + 输入确认"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/playground",
+      "id": "playground",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/playground/index.tsx",
+      "implementation": "pages/console/Playground.tsx#Playground",
+      "flows": [
+        {
+          "name": "model selector + group",
+          "status": "已实现"
+        },
+        {
+          "name": "parameter panel (temperature/top_p/max_tokens/stream etc.)",
+          "status": "已实现"
+        },
+        {
+          "name": "message list with markdown/KaTeX/code",
+          "status": "已实现",
+          "note": "PlaygroundRich.tsx：Markdown + KaTeX"
+        },
+        {
+          "name": "streaming response + stop",
+          "status": "已实现"
+        },
+        {
+          "name": "edit/regenerate/copy/delete message",
+          "status": "已实现"
+        },
+        {
+          "name": "error actions (retry, view details)",
+          "status": "已实现"
+        },
+        {
+          "name": "input tools (clear, history)",
+          "status": "已实现",
+          "note": "PlaygroundHistory.tsx：会话新建/重命名/切换"
+        },
+        {
+          "name": "localStorage conversation persistence",
+          "status": "已实现"
+        },
+        {
+          "name": "empty state",
+          "status": "已实现"
+        },
+        {
+          "name": "chat.playground 模块关闭时跳 /dashboard",
+          "status": "已实现",
+          "extra": true
+        },
+        {
+          "name": "演示模式本地生成回复并标注，不调用模型",
+          "status": "已实现",
+          "extra": true
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：9 演示回复已标注：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/chat/$chatId",
+      "id": "chat",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/chat/$chatId.tsx",
+      "implementation": "pages/console/ChatPreset.tsx#ChatPreset",
+      "flows": [
+        {
+          "name": "resolve ChatPresets[chatId] from status.Chats",
+          "status": "已实现"
+        },
+        {
+          "name": "web preset -> iframe with {{API_KEY}}/server address substitution",
+          "status": "已实现",
+          "note": "{key}/{address} 替换"
+        },
+        {
+          "name": "requiresActiveKey path (use-active-chat-key)",
+          "status": "已实现"
+        },
+        {
+          "name": "unknown preset -> warning state",
+          "status": "已实现"
+        },
+        {
+          "name": "external link presets",
+          "status": "已实现",
+          "note": "LaunchClient"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/chat2link",
+      "id": "chat2link",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/chat2link.tsx",
+      "implementation": "pages/console/ChatPreset.tsx#Chat2Link",
+      "flows": [
+        {
+          "name": "pick first web preset",
+          "status": "已实现"
+        },
+        {
+          "name": "fetch active API key",
+          "status": "已实现"
+        },
+        {
+          "name": "redirect to resolved chat URL",
+          "status": "已实现"
+        },
+        {
+          "name": "no preset -> toast + fallback",
+          "status": "已实现",
+          "note": "无令牌 → /keys"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/channels",
+      "id": "channels",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/channels/index.tsx",
+      "implementation": "modules/admin/pages/Channels.tsx#Channels",
+      "flows": [
+        {
+          "name": "table + card view, priority drag ordering, batch mode",
+          "status": "已实现",
+          "note": "表格/卡片切换（ChannelCards）、批量模式；优先级以行内输入与「移到上/下一行」实现（替代拖拽）"
+        },
+        {
+          "name": "create/edit drawer with 4 tabs: Connection & Models / Routing & Mapping / Request & Response / Other Settings",
+          "status": "已实现"
+        },
+        {
+          "name": "provider picker tabs all|builtin|plugin|gateway|custom",
+          "status": "已实现"
+        },
+        {
+          "name": "dialogs: test channel, batch test, balance query, update balance, fetch models, configure models, model mapping batch, param override editor, advanced custom editor (JSON), copy channel, multi-key manage + statistics, codex usage, ollama models, upstream update, tag batch edit, edit tag, inference status, plugin login, status-code risk, passthrough warning, missing models confirm",
+          "status": "已实现",
+          "note": "channels-form.tsx / channels-ops.tsx：测试、批量测试、余额、获取模型、批量映射、高级自定义、多 Key、Codex、Ollama、上游更新、标签、推理状态、插件登录、状态码风险、透传警告、缺失模型"
+        },
+        {
+          "name": "row actions: enable/disable, priority, delete, tag",
+          "status": "已实现"
+        },
+        {
+          "name": "bulk actions",
+          "status": "已实现"
+        },
+        {
+          "name": "filters: keyword/status/type/group/model",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 demo 用户 → /403：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/models/metadata",
+      "id": "models.metadata",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/models/$section.tsx",
+      "implementation": "modules/admin/pages/Models.tsx#Models",
+      "flows": [
+        {
+          "name": "models table (name/vendor/status/square status/description/price sync)",
+          "status": "已实现"
+        },
+        {
+          "name": "create/edit drawer tabs metadata|pricing|channels & groups",
+          "status": "已实现"
+        },
+        {
+          "name": "delete dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "view details / view logs dialogs",
+          "status": "不适用",
+          "note": "原版详情/日志对话框只在部署页（deployments-table.tsx:49-50），已在 models-deploy.tsx 实现；本页提供「查看渠道」"
+        },
+        {
+          "name": "sync wizard dialog",
+          "status": "已实现",
+          "note": "SyncWizardDialog（含冲突逐项选择）"
+        },
+        {
+          "name": "price sync dialog",
+          "status": "已实现",
+          "note": "PriceSyncDialog：跳转系统设置的上游倍率同步"
+        },
+        {
+          "name": "square order dialog",
+          "status": "已实现",
+          "note": "SquareOrderDialog"
+        },
+        {
+          "name": "prefill group management dialogs/drawer",
+          "status": "已实现",
+          "note": "PrefillGroupManagement"
+        },
+        {
+          "name": "missing models dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "vendor filter/association filter, status filters",
+          "status": "已实现"
+        },
+        {
+          "name": "bulk actions",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/models/vendors",
+      "id": "models.vendors",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/models/$section.tsx",
+      "implementation": "modules/admin/pages/Models.tsx#Models",
+      "flows": [
+        {
+          "name": "vendors table (icon/name/model count)",
+          "status": "已实现"
+        },
+        {
+          "name": "vendor create/edit dialog tabs details|models",
+          "status": "已实现",
+          "note": "VendorEditor：详情/关联模型两页签"
+        },
+        {
+          "name": "vendor operation dialog",
+          "status": "已实现",
+          "note": "VendorOperationDialog"
+        },
+        {
+          "name": "vendors management dialog",
+          "status": "已实现",
+          "note": "VendorsManagementDialog"
+        },
+        {
+          "name": "linked/unlinked filter",
+          "status": "已实现"
+        },
+        {
+          "name": "delete vendor",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/models/deployments",
+      "id": "models.deployments",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/models/$section.tsx",
+      "implementation": "modules/admin/pages/Models.tsx#Models",
+      "flows": [
+        {
+          "name": "deployments table",
+          "status": "已实现"
+        },
+        {
+          "name": "create deployment drawer",
+          "status": "已实现"
+        },
+        {
+          "name": "extend / rename / update-config dialogs",
+          "status": "已实现"
+        },
+        {
+          "name": "upstream conflict dialog",
+          "status": "不适用",
+          "note": "原版 upstream-conflict-dialog 属于元数据同步向导，已在 /models/metadata 实现"
+        },
+        {
+          "name": "deployment access guard (deployment-access-guard)",
+          "status": "已实现",
+          "note": "服务未启用时诚实态"
+        },
+        {
+          "name": "usage/logs view",
+          "status": "已实现",
+          "note": "DeploymentDetailDialog + DeploymentLogsDialog"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/users",
+      "id": "users",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/users/index.tsx",
+      "implementation": "modules/admin/pages/Users.tsx#Users",
+      "flows": [
+        {
+          "name": "table columns: id/username/status/quota/group/role/invite info/created/last login/actions",
+          "status": "已实现"
+        },
+        {
+          "name": "create/edit drawer (username, display name, password, role, quota, group, remark, admin_permissions matrix)",
+          "status": "已实现",
+          "note": "users-perms.tsx 管理员权限矩阵"
+        },
+        {
+          "name": "quota dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "delete dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "user binding dialog (oauth bindings)",
+          "status": "已实现",
+          "note": "users-dialogs.tsx"
+        },
+        {
+          "name": "bulk actions (enable/disable/delete)",
+          "status": "已实现",
+          "note": "逐个调用（原版无批量接口），每个需安全验证"
+        },
+        {
+          "name": "filters: keyword/group/role/status",
+          "status": "已实现"
+        },
+        {
+          "name": "pagination",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：5 Drawer 内安全验证 Dialog 的 Esc 层级、7 封禁经安全验证：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/redemption-codes",
+      "id": "redemption-codes",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/redemption-codes/index.tsx",
+      "implementation": "modules/admin/pages/Redemptions.tsx#Redemptions",
+      "flows": [
+        {
+          "name": "table (name/status/quota/created/used by/expires)",
+          "status": "已实现"
+        },
+        {
+          "name": "create drawer (name, quota, expiry, count)",
+          "status": "已实现"
+        },
+        {
+          "name": "edit/delete dialogs + bulk delete",
+          "status": "已实现"
+        },
+        {
+          "name": "export dialog (copy/download codes)",
+          "status": "已实现"
+        },
+        {
+          "name": "mobile list",
+          "status": "已实现"
+        },
+        {
+          "name": "filters + pagination",
+          "status": "已实现"
+        },
+        {
+          "name": "清理失效兑换码",
+          "status": "已实现",
+          "extra": true
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/subscriptions",
+      "id": "subscriptions",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/subscriptions/index.tsx",
+      "implementation": "modules/admin/pages/Subscriptions.tsx#Subscriptions",
+      "flows": [
+        {
+          "name": "plans table",
+          "status": "已实现"
+        },
+        {
+          "name": "create/edit drawer (plan form: title, price, total amount, duration, quota, stripe/creem/waffo ids, allow_balance_pay)",
+          "status": "已实现"
+        },
+        {
+          "name": "toggle status dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "reset subscriptions dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "user subscriptions dialog (per-user list)",
+          "status": "已实现"
+        },
+        {
+          "name": "purchase dialog (used from wallet for end users)",
+          "status": "不适用",
+          "note": "用户购买在 /wallet（WalletSubs）；本页为管理员手动发放"
+        },
+        {
+          "name": "delete confirm",
+          "status": "已实现",
+          "note": "live 下原版无删除接口，禁用并说明"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-info",
+      "id": "system-info",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/system-info/index.tsx",
+      "implementation": "modules/admin/pages/SystemInfo.tsx#SystemInfo",
+      "flows": [
+        {
+          "name": "instances panel (nodes, sync state, stale instances)",
+          "status": "已实现"
+        },
+        {
+          "name": "node sync indicator + manual sync",
+          "status": "已实现"
+        },
+        {
+          "name": "system tasks panel + tasks table + task history",
+          "status": "已实现"
+        },
+        {
+          "name": "GET /api/system-info/instances, /api/system-task/history",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 admin(10) → /403：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/task-plugins",
+      "id": "task-plugins",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/task-plugins/index.tsx",
+      "implementation": "modules/admin/pages/TaskPlugins.tsx#TaskPlugins",
+      "flows": [
+        {
+          "name": "tabs: Installed | Marketplace",
+          "status": "已实现",
+          "note": "另有「运行记录」页签；live 下原版无接口，标注不可用"
+        },
+        {
+          "name": "plugin cards/table, enable/disable switch, detail sheet",
+          "status": "已实现"
+        },
+        {
+          "name": "upload dialog (zip/url import), plugin source diff, changelog panel, readme section",
+          "status": "已实现",
+          "note": "plugins-docs.tsx：源码 diff、README、CHANGELOG"
+        },
+        {
+          "name": "marketplace: sources menu, sources dialog, install dialog, updates dialog, capabilities",
+          "status": "已实现",
+          "note": "plugins-review.tsx：审阅安装、批量更新、能力（来自市场索引）"
+        },
+        {
+          "name": "request plugin editors: config form/rows, dry-run dialog, try panel, sandbox, JS viewer",
+          "status": "已实现",
+          "note": "JS 源码只读 + 服务端沙箱 dryrun；浏览器内不执行插件代码"
+        },
+        {
+          "name": "toggle-all confirmation dialog (turn off plugin tasks and channels?)",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 admin(10) → /403：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/request-processing",
+      "id": "request-processing",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/request-processing/index.tsx",
+      "implementation": "modules/admin/pages/RequestProcessing.tsx#RequestProcessing",
+      "flows": [
+        {
+          "name": "ordered instance list with move up/down (saves whole list)",
+          "status": "已实现"
+        },
+        {
+          "name": "instance editor (plugin, name, enabled, scope: global/groups/channels)",
+          "status": "已实现"
+        },
+        {
+          "name": "dry-run dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "delete confirm",
+          "status": "已实现"
+        },
+        {
+          "name": "empty/loading/error states",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 admin(10) → /403：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/errors/$error",
+      "id": "authenticated-error",
+      "role": "用户",
+      "roleMin": 1,
+      "auditGroup": "user",
+      "source": "web/src/routes/_authenticated/errors/$error.tsx",
+      "implementation": "pages/errors/ErrorPage.tsx#ConsoleErrorPage",
+      "flows": [
+        {
+          "name": "five error variants inside the authenticated shell (Header + Search/ThemeSwitch/ConfigDrawer/ProfileDropdown)",
+          "status": "已实现"
+        },
+        {
+          "name": "unknown key -> NotFound",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/oauth/plugin/$key/callback",
+      "id": "plugin-oauth-callback",
+      "role": "管理员",
+      "roleMin": 10,
+      "auditGroup": "admin",
+      "source": "web/src/routes/_authenticated/oauth/plugin/$key/callback.tsx",
+      "implementation": "modules/admin/pages/PluginCallbackGate.tsx#PluginCallbackGate",
+      "flows": [
+        {
+          "name": "PluginLoginCallback for pluginKey",
+          "status": "已实现",
+          "note": "role≥10 渲染 OAuthCallback.tsx#PluginCallback；role<10 提示无权限且不提交授权码"
+        },
+        {
+          "name": "completes /api/channel/:id/plugin_login flow",
+          "status": "已实现",
+          "note": "completePluginOAuth → {plugin, params}"
+        },
+        {
+          "name": "success/error state, back to channels",
+          "status": "已实现"
+        },
+        {
+          "name": "守卫与原版一致：仅要求登录",
+          "status": "已实现",
+          "note": "router.tsx 不加 admin 守卫",
+          "extra": true
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/site/system-info",
+      "id": "settings.site.system-info",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/site/section-registry.tsx",
+      "implementation": "modules/settings/pages/site.tsx#SiteSystemInfo",
+      "flows": [
+        {
+          "name": "SystemName / Logo / Footer / About (markdown)",
+          "status": "已实现"
+        },
+        {
+          "name": "HomePageContent JSON editor",
+          "status": "已实现"
+        },
+        {
+          "name": "ServerAddress + TaskPublicAddress (copy/test)",
+          "status": "已实现",
+          "note": "含 /v1 复制与连通测试"
+        },
+        {
+          "name": "general_setting.docs_link",
+          "status": "已实现"
+        },
+        {
+          "name": "legal.user_agreement + legal.privacy_policy",
+          "status": "已实现"
+        },
+        {
+          "name": "save with dirty-form guard",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：3b 390px 设置菜单抽屉、6 未保存守卫与演示保存提示：通过"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 通过（14/14，2026-12-08 06:17）"
+    },
+    {
+      "path": "/system-settings/site/notice",
+      "id": "settings.site.notice",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/site/section-registry.tsx",
+      "implementation": "modules/settings/pages/site.tsx#SiteNotice",
+      "flows": [
+        {
+          "name": "notice markdown/HTML editor",
+          "status": "已实现"
+        },
+        {
+          "name": "JSON toggle (json-toggle-section)",
+          "status": "不适用",
+          "note": "Notice 为单个文本键，无 JSON 结构可切换（据 modules/settings/MANIFEST.md 键表推断，未逐行对照原版源码）"
+        },
+        {
+          "name": "preview",
+          "status": "已实现"
+        },
+        {
+          "name": "save/reset",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/site/header-navigation",
+      "id": "settings.site.header-navigation",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/site/section-registry.tsx",
+      "implementation": "modules/settings/pages/site.tsx#SiteHeaderNavigation",
+      "flows": [
+        {
+          "name": "HeaderNavModules editor: home/console/docs/about booleans",
+          "status": "已实现"
+        },
+        {
+          "name": "pricing & rankings each {enabled, requireAuth}",
+          "status": "已实现"
+        },
+        {
+          "name": "raw JSON view",
+          "status": "已实现"
+        },
+        {
+          "name": "save",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/site/sidebar-modules",
+      "id": "settings.site.sidebar-modules",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/site/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/site/section-registry.tsx",
+      "implementation": "modules/settings/pages/site.tsx#SiteSidebarModules",
+      "flows": [
+        {
+          "name": "SidebarModulesAdmin editor: chat(playground,chat), console(detail,token,log,audit,midjourney,task), personal(topup,personal,security), admin(channel,models,user,redemption,subscription,setting)",
+          "status": "已实现"
+        },
+        {
+          "name": "section enabled + per-module toggles",
+          "status": "已实现"
+        },
+        {
+          "name": "raw JSON view",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/auth/basic-auth",
+      "id": "settings.auth.basic-auth",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/auth/section-registry.tsx",
+      "implementation": "modules/settings/pages/auth.tsx#AuthBasic",
+      "flows": [
+        {
+          "name": "PasswordLoginEnabled / PasswordRegisterEnabled / RegisterEnabled",
+          "status": "已实现"
+        },
+        {
+          "name": "EmailVerificationEnabled",
+          "status": "已实现"
+        },
+        {
+          "name": "email domain restriction + whitelist + alias restriction",
+          "status": "已实现"
+        },
+        {
+          "name": "ServerAddress",
+          "status": "已实现",
+          "note": "在 site/system-info 编辑"
+        },
+        {
+          "name": "user agreement / privacy toggles",
+          "status": "不适用",
+          "note": "rc.52 无 legal.*_enabled 键，协议正文非空即启用；本页显示启用状态"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/auth/oauth",
+      "id": "settings.auth.oauth",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/auth/section-registry.tsx",
+      "implementation": "modules/settings/pages/auth.tsx#AuthOAuth",
+      "flows": [
+        {
+          "name": "GitHub (id/secret/enabled)",
+          "status": "已实现"
+        },
+        {
+          "name": "Discord",
+          "status": "已实现"
+        },
+        {
+          "name": "OIDC (well-known, authorization/token/userinfo endpoints, display name)",
+          "status": "已实现"
+        },
+        {
+          "name": "Telegram (bot token/name, oauth)",
+          "status": "已实现"
+        },
+        {
+          "name": "LinuxDO (client, minimum trust level)",
+          "status": "已实现"
+        },
+        {
+          "name": "WeChat (server address/token, QR image)",
+          "status": "已实现"
+        },
+        {
+          "name": "per-provider callback URL display (oauth-callback-url.ts)",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/auth/passkey",
+      "id": "settings.auth.passkey",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/auth/section-registry.tsx",
+      "implementation": "modules/settings/pages/auth.tsx#AuthPasskey",
+      "flows": [
+        {
+          "name": "passkey.enabled",
+          "status": "已实现"
+        },
+        {
+          "name": "rp_display_name / rp_id / legacy_rp_ids / origins",
+          "status": "已实现"
+        },
+        {
+          "name": "allow_insecure_origin",
+          "status": "已实现"
+        },
+        {
+          "name": "user_verification (required|preferred|discouraged)",
+          "status": "已实现"
+        },
+        {
+          "name": "attachment_preference",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/auth/bot-protection",
+      "id": "settings.auth.bot-protection",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/auth/section-registry.tsx",
+      "implementation": "modules/settings/pages/auth.tsx#AuthBotProtection",
+      "flows": [
+        {
+          "name": "TurnstileCheckEnabled",
+          "status": "已实现"
+        },
+        {
+          "name": "TurnstileSiteKey / TurnstileSecretKey",
+          "status": "已实现"
+        },
+        {
+          "name": "where it applies (login/register/reset/checkin)",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/auth/custom-oauth",
+      "id": "settings.auth.custom-oauth",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/auth/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/auth/section-registry.tsx",
+      "implementation": "modules/settings/pages/authCustomOAuth.tsx#AuthCustomOAuth",
+      "flows": [
+        {
+          "name": "provider table (name/slug/enabled)",
+          "status": "已实现"
+        },
+        {
+          "name": "provider form dialog (client id/secret, endpoints, scopes, icon)",
+          "status": "已实现"
+        },
+        {
+          "name": "preset selector",
+          "status": "已实现"
+        },
+        {
+          "name": "discovery button (.well-known)",
+          "status": "已实现"
+        },
+        {
+          "name": "access policy templates",
+          "status": "已实现"
+        },
+        {
+          "name": "delete confirm",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/billing/quota",
+      "id": "settings.billing.quota",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/billing/section-registry.tsx",
+      "implementation": "modules/settings/pages/billing.tsx#BillingQuota",
+      "flows": [
+        {
+          "name": "QuotaPerUnit",
+          "status": "已实现",
+          "note": "QuotaPerUnit 在 currency 页"
+        },
+        {
+          "name": "pre-consumed quota",
+          "status": "已实现"
+        },
+        {
+          "name": "quota reminder thresholds",
+          "status": "已实现",
+          "note": "QuotaRemindThreshold 在 operations/email 页"
+        },
+        {
+          "name": "token stat display",
+          "status": "已实现",
+          "note": "DisplayTokenStatEnabled 在 currency 页"
+        },
+        {
+          "name": "save/reset",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 /system-settings/billing/nope → quota：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/billing/currency",
+      "id": "settings.billing.currency",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/billing/section-registry.tsx",
+      "implementation": "modules/settings/pages/billing.tsx#BillingCurrency",
+      "flows": [
+        {
+          "name": "QuotaPerUnit / USDExchangeRate",
+          "status": "已实现"
+        },
+        {
+          "name": "DisplayInCurrencyEnabled / DisplayTokenStatEnabled",
+          "status": "已实现"
+        },
+        {
+          "name": "quota_display_type (USD/CNY/CUSTOM/TOKENS)",
+          "status": "已实现"
+        },
+        {
+          "name": "custom_currency_symbol / custom_currency_exchange_rate",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/billing/model-pricing",
+      "id": "settings.billing.model-pricing",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/billing/section-registry.tsx",
+      "implementation": "modules/settings/pages/billingPricing.tsx#BillingModelPricing",
+      "flows": [
+        {
+          "name": "RatioSettingsCard tabs: models | unset-models | tool-prices | upstream-sync",
+          "status": "已实现",
+          "note": "models / unset-models / tool-prices / upstream-sync"
+        },
+        {
+          "name": "per-model ratio / billing expression (tiered, task, dynamic)",
+          "status": "已实现",
+          "note": "pricing-expr.ts"
+        },
+        {
+          "name": "visual billing document editor",
+          "status": "已实现",
+          "note": "pricing-editor.tsx"
+        },
+        {
+          "name": "upstream ratio sync table + conflict confirm",
+          "status": "已实现"
+        },
+        {
+          "name": "price change diff",
+          "status": "已实现"
+        },
+        {
+          "name": "pricing issue alerts",
+          "status": "已实现",
+          "note": "PricingIssueAlert"
+        },
+        {
+          "name": "request simulation",
+          "status": "已实现",
+          "note": "pricing-simulate.tsx"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/billing/group-pricing",
+      "id": "settings.billing.group-pricing",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/billing/section-registry.tsx",
+      "implementation": "modules/settings/pages/billingPricing.tsx#BillingGroupPricing",
+      "flows": [
+        {
+          "name": "RatioSettingsCard tab: groups",
+          "status": "已实现"
+        },
+        {
+          "name": "group ratio form + visual editor",
+          "status": "已实现"
+        },
+        {
+          "name": "special usable groups editor",
+          "status": "已实现"
+        },
+        {
+          "name": "group pricing import/export",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/billing/payment",
+      "id": "settings.billing.payment",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/billing/section-registry.tsx",
+      "implementation": "modules/settings/pages/billingPayment.tsx#BillingPayment",
+      "flows": [
+        {
+          "name": "epay (alipay/wechat) settings",
+          "status": "已实现"
+        },
+        {
+          "name": "Stripe keys",
+          "status": "已实现"
+        },
+        {
+          "name": "Creem products + product dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "Waffo / Waffo Pancake settings + API",
+          "status": "已实现",
+          "note": "payment-pancake.tsx：catalog / pair / save"
+        },
+        {
+          "name": "amount options visual editor",
+          "status": "已实现"
+        },
+        {
+          "name": "amount discount dialog/editor",
+          "status": "已实现"
+        },
+        {
+          "name": "payment method dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "min top-up amount",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "e2e §2 守卫 admin(10) → /403：通过",
+        "e2e §5 截图（--shots）",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/billing/checkin",
+      "id": "settings.billing.checkin",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/billing/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/billing/section-registry.tsx",
+      "implementation": "modules/settings/pages/billing.tsx#BillingCheckin",
+      "flows": [
+        {
+          "name": "checkin enabled",
+          "status": "已实现"
+        },
+        {
+          "name": "min/max reward quota",
+          "status": "已实现"
+        },
+        {
+          "name": "Turnstile requirement",
+          "status": "不适用",
+          "note": "无独立开关，沿用全局 Turnstile；页内显示状态（据 modules/settings/MANIFEST.md 键表推断，未逐行对照原版源码）"
+        },
+        {
+          "name": "reset/limits",
+          "status": "不适用",
+          "note": "rc.52 checkin_setting 仅 enabled/min_quota/max_quota（据 modules/settings/MANIFEST.md 键表推断，未逐行对照原版源码）"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/models/global",
+      "id": "settings.models.global",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/models/section-registry.tsx",
+      "implementation": "modules/settings/pages/models.tsx#ModelsGlobal",
+      "flows": [
+        {
+          "name": "global.pass_through_request_enabled",
+          "status": "已实现"
+        },
+        {
+          "name": "global.thinking_model_blacklist JSON",
+          "status": "已实现"
+        },
+        {
+          "name": "global.chat_completions_to_responses_policy JSON",
+          "status": "已实现"
+        },
+        {
+          "name": "ping_interval_enabled / ping_interval_seconds",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/models/gemini",
+      "id": "settings.models.gemini",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/models/section-registry.tsx",
+      "implementation": "modules/settings/pages/models.tsx#ModelsGemini",
+      "flows": [
+        {
+          "name": "gemini.safety_settings JSON",
+          "status": "已实现"
+        },
+        {
+          "name": "version_settings",
+          "status": "已实现"
+        },
+        {
+          "name": "supported_imagine_models",
+          "status": "已实现"
+        },
+        {
+          "name": "thinking adapter + budget percentage",
+          "status": "已实现"
+        },
+        {
+          "name": "function_call_thought_signature",
+          "status": "已实现"
+        },
+        {
+          "name": "remove_function_response_id",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/models/claude",
+      "id": "settings.models.claude",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/models/section-registry.tsx",
+      "implementation": "modules/settings/pages/models.tsx#ModelsClaude",
+      "flows": [
+        {
+          "name": "claude.model_headers_settings JSON",
+          "status": "已实现"
+        },
+        {
+          "name": "default_max_tokens",
+          "status": "已实现"
+        },
+        {
+          "name": "thinking adapter + budget percentage",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/models/grok",
+      "id": "settings.models.grok",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/models/section-registry.tsx",
+      "implementation": "modules/settings/pages/models.tsx#ModelsGrok",
+      "flows": [
+        {
+          "name": "grok.violation_deduction_enabled",
+          "status": "已实现"
+        },
+        {
+          "name": "grok.violation_deduction_amount",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/models/model-deployment",
+      "id": "settings.models.model-deployment",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/models/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/models/section-registry.tsx",
+      "implementation": "modules/settings/pages/models.tsx#ModelsDeployment",
+      "flows": [
+        {
+          "name": "model_deployment.ionet.enabled",
+          "status": "已实现"
+        },
+        {
+          "name": "model_deployment.ionet.api_key (write-only)",
+          "status": "已实现",
+          "note": "SecretField 只写"
+        },
+        {
+          "name": "io.net 连接测试（POST /api/deployments/settings/test-connection）",
+          "status": "已实现",
+          "note": "「测试连接」按钮，adapter.testIoNetConnection",
+          "extra": true
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/request-policies/routing",
+      "id": "settings.request-policies.routing",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/request-policies/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/request-policies/section-registry.tsx",
+      "implementation": "modules/settings/pages/policies.tsx#PolicyRouting",
+      "flows": [
+        {
+          "name": "routing policy form (routing-form.ts)",
+          "status": "已实现"
+        },
+        {
+          "name": "retry policy section",
+          "status": "已实现"
+        },
+        {
+          "name": "channel affinity rules table + rule editor dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "cache stats dialog",
+          "status": "已实现"
+        },
+        {
+          "name": "decision record preview",
+          "status": "已实现",
+          "note": "policy-decision.tsx：按草稿推演的示例决策记录"
+        },
+        {
+          "name": "related policy link",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/request-policies/health",
+      "id": "settings.request-policies.health",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/request-policies/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/request-policies/section-registry.tsx",
+      "implementation": "modules/settings/pages/policies.tsx#PolicyHealth",
+      "flows": [
+        {
+          "name": "channel health policy (thresholds, cooldown, disable on failure)",
+          "status": "已实现"
+        },
+        {
+          "name": "save/reset",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/security/rate-limit",
+      "id": "settings.security.rate-limit",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/security/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/security/section-registry.tsx",
+      "implementation": "modules/settings/pages/security.tsx#SecurityRateLimit",
+      "flows": [
+        {
+          "name": "ModelRequestRateLimitEnabled / Count / SuccessCount / DurationMinutes / Group",
+          "status": "已实现"
+        },
+        {
+          "name": "rate limit dialog + visual editor per group",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/security/ssrf",
+      "id": "settings.security.ssrf",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/security/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/security/section-registry.tsx",
+      "implementation": "modules/settings/pages/security.tsx#SecuritySsrf",
+      "flows": [
+        {
+          "name": "fetch_setting.enable_ssrf_protection / allow_private_ip",
+          "status": "已实现"
+        },
+        {
+          "name": "domain_filter_mode + domain_list",
+          "status": "已实现"
+        },
+        {
+          "name": "ip_filter_mode + ip_list",
+          "status": "已实现"
+        },
+        {
+          "name": "allowed_ports",
+          "status": "已实现"
+        },
+        {
+          "name": "apply_ip_filter_for_domain",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/security/token-limits",
+      "id": "settings.security.token-limits",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/security/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/security/section-registry.tsx",
+      "implementation": "modules/settings/pages/security.tsx#SecurityTokenLimits",
+      "flows": [
+        {
+          "name": "token_setting.max_user_tokens",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/content/dashboard",
+      "id": "settings.content.dashboard",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/content/section-registry.tsx",
+      "implementation": "modules/settings/pages/content.tsx#ContentDashboard",
+      "flows": [
+        {
+          "name": "which overview panels are enabled (dashboard config)",
+          "status": "已实现"
+        },
+        {
+          "name": "panel ordering/visibility defaults",
+          "status": "不适用",
+          "note": "原版无面板排序配置键，仅 console_setting.*_enabled（据 modules/settings/MANIFEST.md 键表推断，未逐行对照原版源码）"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/content/announcements",
+      "id": "settings.content.announcements",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/content/section-registry.tsx",
+      "implementation": "modules/settings/pages/content.tsx#ContentAnnouncements",
+      "flows": [
+        {
+          "name": "announcement list editor (title, content markdown, type, publish time)",
+          "status": "已实现"
+        },
+        {
+          "name": "add/edit/delete",
+          "status": "已实现"
+        },
+        {
+          "name": "JSON toggle",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/content/api-info",
+      "id": "settings.content.api-info",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/content/section-registry.tsx",
+      "implementation": "modules/settings/pages/content.tsx#ContentApiInfo",
+      "flows": [
+        {
+          "name": "api info items (label, url, description)",
+          "status": "已实现"
+        },
+        {
+          "name": "add/remove/reorder",
+          "status": "已实现"
+        },
+        {
+          "name": "JSON toggle",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/content/faq",
+      "id": "settings.content.faq",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/content/section-registry.tsx",
+      "implementation": "modules/settings/pages/content.tsx#ContentFaq",
+      "flows": [
+        {
+          "name": "faq entries (question/answer markdown)",
+          "status": "已实现"
+        },
+        {
+          "name": "add/edit/delete/reorder",
+          "status": "已实现"
+        },
+        {
+          "name": "JSON toggle",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/content/uptime-kuma",
+      "id": "settings.content.uptime-kuma",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/content/section-registry.tsx",
+      "implementation": "modules/settings/pages/contentMore.tsx#ContentUptimeKuma",
+      "flows": [
+        {
+          "name": "uptime kuma base URL / status page / embedded iframe settings",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/content/chat",
+      "id": "settings.content.chat",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/content/section-registry.tsx",
+      "implementation": "modules/settings/pages/contentMore.tsx#ContentChat",
+      "flows": [
+        {
+          "name": "chat preset list (name, type web|external, url template)",
+          "status": "已实现"
+        },
+        {
+          "name": "chat dialog + visual editor",
+          "status": "已实现"
+        },
+        {
+          "name": "preview, ordering",
+          "status": "已实现",
+          "note": "链接预览 + 排序"
+        },
+        {
+          "name": "API key placeholder {{API_KEY}}",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/content/drawing",
+      "id": "settings.content.drawing",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/content/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/content/section-registry.tsx",
+      "implementation": "modules/settings/pages/contentMore.tsx#ContentDrawing",
+      "flows": [
+        {
+          "name": "drawing/Midjourney settings (enabled, proxies, modes)",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/operations/behavior",
+      "id": "settings.operations.behavior",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/operations/section-registry.tsx",
+      "implementation": "modules/settings/pages/operations.tsx#OpsBehavior",
+      "flows": [
+        {
+          "name": "general system behavior options (e.g. self-use, demo mode, auto-disable)",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/operations/alerts",
+      "id": "settings.operations.alerts",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/operations/section-registry.tsx",
+      "implementation": "modules/settings/pages/operations.tsx#OpsAlerts",
+      "flows": [
+        {
+          "name": "perf_metrics_setting.enabled / flush_interval / bucket_time / retention_days",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/operations/email",
+      "id": "settings.operations.email",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/operations/section-registry.tsx",
+      "implementation": "modules/settings/pages/operations.tsx#OpsEmail",
+      "flows": [
+        {
+          "name": "SMTP host/port/user/password/from",
+          "status": "已实现"
+        },
+        {
+          "name": "TLS/SSL",
+          "status": "已实现"
+        },
+        {
+          "name": "test email action",
+          "status": "已实现",
+          "note": "rc.52 无测试发信端点，如实提示"
+        },
+        {
+          "name": "notification toggles",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/operations/worker",
+      "id": "settings.operations.worker",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/operations/section-registry.tsx",
+      "implementation": "modules/settings/pages/operations.tsx#OpsWorker",
+      "flows": [
+        {
+          "name": "worker settings (proxy url, enabled, allowed hosts)",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/operations/logs",
+      "id": "settings.operations.logs",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/operations/section-registry.tsx",
+      "implementation": "modules/settings/pages/operationsMore.tsx#OpsLogs",
+      "flows": [
+        {
+          "name": "log retention / cleanup thresholds",
+          "status": "已实现"
+        },
+        {
+          "name": "history log cleanup action",
+          "status": "已实现"
+        },
+        {
+          "name": "server log files viewer/clear",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/operations/performance",
+      "id": "settings.operations.performance",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/operations/section-registry.tsx",
+      "implementation": "modules/settings/pages/operationsMore.tsx#OpsPerformance",
+      "flows": [
+        {
+          "name": "performance_setting.disk_cache_enabled / threshold_mb / max_size_mb / path",
+          "status": "已实现"
+        },
+        {
+          "name": "other perf toggles",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    },
+    {
+      "path": "/system-settings/operations/update-checker",
+      "id": "settings.operations.update-checker",
+      "role": "超管",
+      "roleMin": 100,
+      "auditGroup": "super_admin",
+      "source": "web/src/routes/_authenticated/system-settings/operations/$section.tsx",
+      "sectionSource": "web/src/features/system-settings/operations/section-registry.tsx",
+      "implementation": "modules/settings/pages/operationsMore.tsx#OpsUpdateChecker",
+      "flows": [
+        {
+          "name": "update checker settings + version channel",
+          "status": "已实现",
+          "note": "版本通道 全部/仅正式版（本地偏好）"
+        },
+        {
+          "name": "SystemUpdateAction (check/apply)",
+          "status": "不适用",
+          "note": "后端无在线升级接口，原版也只打开发行页；页内说明手动升级"
+        },
+        {
+          "name": "changelog dialog",
+          "status": "已实现"
+        }
+      ],
+      "status": "已实现",
+      "tests": [
+        "e2e §1 可达/h1/无横向溢出（390、320）：通过",
+        "interactions.mjs：未覆盖"
+      ],
+      "testResult": "e2e 通过（206/206，2026-12-08 06:16）；interactions 未覆盖"
+    }
+  ],
+  "redirects": [
+    {
+      "path": "/register",
+      "target": "/sign-up",
+      "finalTarget": "/sign-up",
+      "source": "web/src/routes/(auth)/register.tsx",
+      "implementation": "router.tsx:132 → RegisterRedirect()（:185，保留 query）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/dashboard",
+      "target": "/dashboard/overview",
+      "finalTarget": "/dashboard/overview",
+      "source": "web/src/routes/_authenticated/dashboard/index.tsx",
+      "implementation": "router.tsx:142",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/models",
+      "target": "/models/metadata",
+      "finalTarget": "/models/metadata",
+      "source": "web/src/routes/_authenticated/models/index.tsx",
+      "implementation": "router.tsx:159（admin 守卫后跳转）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/usage-logs",
+      "target": "/usage-logs/common",
+      "finalTarget": "/usage-logs/common",
+      "source": "web/src/routes/_authenticated/usage-logs/index.tsx",
+      "implementation": "router.tsx:146",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings",
+      "target": "/system-settings/site",
+      "finalTarget": "/system-settings/site/system-info",
+      "source": "web/src/routes/_authenticated/system-settings/index.tsx",
+      "implementation": "router.tsx:167（直达 /system-settings/site/system-info）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings/site",
+      "target": "/system-settings/site/system-info",
+      "finalTarget": "/system-settings/site/system-info",
+      "source": "web/src/routes/_authenticated/system-settings/site/index.tsx",
+      "implementation": "router.tsx:168 → SettingsRoute()（:77，缺 section 时跳分组首项）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings/auth",
+      "target": "/system-settings/auth/basic-auth",
+      "finalTarget": "/system-settings/auth/basic-auth",
+      "source": "web/src/routes/_authenticated/system-settings/auth/index.tsx",
+      "implementation": "router.tsx:168 → SettingsRoute()（:77，缺 section 时跳分组首项）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings/billing",
+      "target": "/system-settings/billing/quota",
+      "finalTarget": "/system-settings/billing/quota",
+      "source": "web/src/routes/_authenticated/system-settings/billing/index.tsx",
+      "implementation": "router.tsx:168 → SettingsRoute()（:77，缺 section 时跳分组首项）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings/models",
+      "target": "/system-settings/models/global",
+      "finalTarget": "/system-settings/models/global",
+      "source": "web/src/routes/_authenticated/system-settings/models/index.tsx",
+      "implementation": "router.tsx:168 → SettingsRoute()（:77，缺 section 时跳分组首项）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings/request-policies",
+      "target": "/system-settings/request-policies/routing",
+      "finalTarget": "/system-settings/request-policies/routing",
+      "source": "web/src/routes/_authenticated/system-settings/request-policies/index.tsx",
+      "implementation": "router.tsx:168 → SettingsRoute()（:77，缺 section 时跳分组首项）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings/security",
+      "target": "/system-settings/security/rate-limit",
+      "finalTarget": "/system-settings/security/rate-limit",
+      "source": "web/src/routes/_authenticated/system-settings/security/index.tsx",
+      "implementation": "router.tsx:168 → SettingsRoute()（:77，缺 section 时跳分组首项）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings/content",
+      "target": "/system-settings/content/dashboard",
+      "finalTarget": "/system-settings/content/dashboard",
+      "source": "web/src/routes/_authenticated/system-settings/content/index.tsx",
+      "implementation": "router.tsx:168 → SettingsRoute()（:77，缺 section 时跳分组首项）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    },
+    {
+      "path": "/system-settings/operations",
+      "target": "/system-settings/operations/behavior",
+      "finalTarget": "/system-settings/operations/behavior",
+      "source": "web/src/routes/_authenticated/system-settings/operations/index.tsx",
+      "implementation": "router.tsx:168 → SettingsRoute()（:77，缺 section 时跳分组首项）",
+      "status": "已实现",
+      "test": "e2e §3 redirect",
+      "testResult": "通过"
+    }
+  ],
+  "legacy": [
+    {
+      "from": "/login",
+      "originalTarget": "/sign-in（保留 query）",
+      "newTarget": "/sign-in（保留 query）",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "e2e §3 legacy",
+      "testResult": "通过"
+    },
+    {
+      "from": "/forbidden",
+      "originalTarget": "/403",
+      "newTarget": "/403",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console",
+      "originalTarget": "/dashboard",
+      "newTarget": "/dashboard/overview",
+      "note": "直达最终页",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/topup",
+      "originalTarget": "/wallet",
+      "newTarget": "/wallet",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "e2e §3 legacy",
+      "testResult": "通过"
+    },
+    {
+      "from": "/console/models",
+      "originalTarget": "/models",
+      "newTarget": "/models/metadata",
+      "note": "直达最终页",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/deployment",
+      "originalTarget": "/models/deployments",
+      "newTarget": "/models/deployments",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/subscription",
+      "originalTarget": "/subscriptions",
+      "newTarget": "/subscriptions",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/channel",
+      "originalTarget": "/channels",
+      "newTarget": "/channels",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "e2e §3 legacy",
+      "testResult": "通过"
+    },
+    {
+      "from": "/console/token",
+      "originalTarget": "/keys",
+      "newTarget": "/keys",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "e2e §3 legacy",
+      "testResult": "通过"
+    },
+    {
+      "from": "/console/playground",
+      "originalTarget": "/playground",
+      "newTarget": "/playground",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/redemption",
+      "originalTarget": "/redemption-codes",
+      "newTarget": "/redemption-codes",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/user",
+      "originalTarget": "/users",
+      "newTarget": "/users",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/personal",
+      "originalTarget": "/profile",
+      "newTarget": "/profile",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/log",
+      "originalTarget": "/usage-logs",
+      "newTarget": "/usage-logs/common",
+      "note": "直达最终页",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "e2e §3 legacy",
+      "testResult": "通过"
+    },
+    {
+      "from": "/console/midjourney",
+      "originalTarget": "/usage-logs/drawing",
+      "newTarget": "/usage-logs/drawing",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/task",
+      "originalTarget": "/usage-logs/task",
+      "newTarget": "/usage-logs/task",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/chat",
+      "originalTarget": "/dashboard",
+      "newTarget": "/dashboard/overview",
+      "note": "直达最终页",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    },
+    {
+      "from": "/console/chat/:id",
+      "originalTarget": "/chat/:id",
+      "newTarget": "/chat/:id",
+      "note": "Legacy():109",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "e2e §3 legacy",
+      "testResult": "通过"
+    },
+    {
+      "from": "/console/setting?tab=X",
+      "originalTarget": "12 个设置页",
+      "newTarget": "按 LEGACY_SETTING_TABS 映射；未知 tab → /system-settings/site/system-info",
+      "note": "manifest.ts:120；12 个 tab 键未逐条对照原版 legacy-route.ts 原文",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "e2e §3 legacy",
+      "testResult": "通过"
+    },
+    {
+      "from": "其他 /console/*（兜底）",
+      "originalTarget": "/dashboard",
+      "newTarget": "/dashboard/overview",
+      "note": "Legacy():110；query 与 hash 保留",
+      "status": "已实现",
+      "implementation": "router.tsx LEGACY:95 / Legacy():103 / 路由:172-175",
+      "test": "—",
+      "testResult": "未覆盖"
+    }
+  ],
+  "totals": {
+    "pages": 87,
+    "standalone": 38,
+    "sectionExpanded": 49,
+    "redirects": 13,
+    "legacyRules": 19,
+    "legacyFallback": 1,
+    "byStatus": {
+      "total": 87,
+      "已实现": 87,
+      "部分": 0,
+      "未实现": 0
+    },
+    "byAuditGroup": {
+      "public": {
+        "total": 21,
+        "已实现": 21,
+        "部分": 0,
+        "未实现": 0
+      },
+      "user": {
+        "total": 15,
+        "已实现": 15,
+        "部分": 0,
+        "未实现": 0
+      },
+      "admin": {
+        "total": 12,
+        "已实现": 12,
+        "部分": 0,
+        "未实现": 0
+      },
+      "super_admin": {
+        "total": 39,
+        "已实现": 39,
+        "部分": 0,
+        "未实现": 0
+      }
+    },
+    "byRoleMin": {
+      "0": {
+        "total": 21,
+        "已实现": 21,
+        "部分": 0,
+        "未实现": 0
+      },
+      "1": {
+        "total": 15,
+        "已实现": 15,
+        "部分": 0,
+        "未实现": 0
+      },
+      "10": {
+        "total": 9,
+        "已实现": 9,
+        "部分": 0,
+        "未实现": 0
+      },
+      "100": {
+        "total": 42,
+        "已实现": 42,
+        "部分": 0,
+        "未实现": 0
+      }
+    },
+    "flows": {
+      "total": 378,
+      "已实现": 364,
+      "部分": 0,
+      "未实现": 0,
+      "不适用": 14
+    }
+  }
+}

@@ -1,0 +1,36 @@
+/* Public pages: home stats / how-it-works, pricing extras, model detail charts, rankings. */
+.home-stats { margin: 0 0 var(--sp-8); }
+.home-stats dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0; margin: 0 0 6px; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+.home-stats dl > div { padding: var(--sp-4); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0 -1px -1px 0; }
+.home-stats dt { font-size: var(--fs-sm); color: var(--text-3); }
+.home-stats dd { margin: 4px 0 0; font-size: var(--fs-2xl); font-weight: 600; }
+.how-steps { list-style: none; padding: 0; margin: 0 0 var(--sp-8); display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.how-steps li { display: flex; gap: 12px; padding: var(--sp-4); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.how-steps h3 { font-size: var(--fs-md); margin-bottom: 4px; }
+.how-steps p { color: var(--text-3); font-size: var(--fs-sm); }
+.how-num { flex: none; width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-sm); font-weight: 600; }
+
+/* pricing */
+.perf-badge { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); color: var(--text-2); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.perf-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--text-3); }
+.perf-dot.ok { background: var(--ok); } .perf-dot.warn { background: var(--warn); } .perf-dot.bad { background: var(--danger); }
+.price-sub { display: block; font-size: var(--fs-xs); color: var(--text-3); }
+.recharge-note { font-size: var(--fs-xs); color: var(--text-3); }
+
+/* model detail */
+.spark { display: flex; gap: 2px; align-items: stretch; height: 28px; }
+.spark > span { flex: 1; min-width: 2px; border-radius: 2px; background: var(--bg-muted); }
+.spark > span.ok { background: var(--ok); } .spark > span.warn { background: var(--warn); } .spark > span.bad { background: var(--danger); }
+.metric-grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.tier-table td, .tier-table th { white-space: nowrap; }
+.expr-box { font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-sm); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+.app-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.app-list li { border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-3); min-width: 0; }
+
+/* rankings */
+.share-bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--bg-muted); }
+.share-bar > span { display: block; height: 100%; min-width: 1px; }
+.rank-hero { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.pulse-row { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); }
+.pulse-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--ok); flex: none; }
+.growth-up { color: var(--ok); } .growth-down { color: var(--danger); }

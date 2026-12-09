@@ -1,0 +1,13 @@
+/register -> /sign-up
+/dashboard -> /dashboard/overview
+/models -> /models/metadata
+/usage-logs -> /usage-logs/common
+/system-settings -> /system-settings/site
+/system-settings/site -> /system-settings/site/system-info
+/system-settings/auth -> /system-settings/auth/basic-auth
+/system-settings/billing -> /system-settings/billing/quota
+/system-settings/models -> /system-settings/models/global
+/system-settings/request-policies -> /system-settings/request-policies/routing
+/system-settings/security -> /system-settings/security/rate-limit
+/system-settings/content -> /system-settings/content/dashboard
+/system-settings/operations -> /system-settings/operations/behavior
